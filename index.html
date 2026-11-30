@@ -445,6 +445,23 @@ html[data-theme] .empty{border-radius:20px}
 .coerr{color:#dc2626;font:600 12.5px Inter;background:rgba(220,38,38,.08);border-radius:10px;padding:9px 12px}
 .co input.err{border-color:#dc2626!important;box-shadow:0 0 0 3px rgba(220,38,38,.16)!important}
 @media screen and (max-width:900px){.co .mb{max-height:none}.co .mf .btn{flex:1;justify-content:center}.co .mf .sp{display:none}}
+
+/* ===== Google sign-in / account ===== */
+.gic{width:60px;height:60px;border-radius:18px;display:grid;place-items:center;background:color-mix(in srgb,var(--m) 12%,var(--panel));color:var(--m)}
+.gic svg{width:30px;height:30px;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.gbtn{display:inline-flex;align-items:center;gap:12px;height:46px;padding:0 22px 0 14px;border-radius:999px;border:1px solid #dadce0;background:#fff;color:#3c4043;font:600 14.5px Inter,sans-serif;cursor:pointer;box-shadow:0 1px 2px rgba(60,64,67,.15),0 1px 3px 1px rgba(60,64,67,.08);transition:box-shadow .15s,background .15s,transform .12s}
+.gbtn:hover{background:#f8f9fa;box-shadow:0 1px 3px rgba(60,64,67,.3),0 4px 8px 3px rgba(60,64,67,.12);transform:translateY(-1px)}
+.gbtn:active{transform:none}.gbtn svg{width:20px;height:20px}
+.gnote{list-style:none;display:grid;gap:6px;color:var(--mut);font-size:12.5px;margin-top:4px}
+.gnote li::before{content:'✓';color:var(--m);font-weight:800;margin-right:8px}
+.lnk{background:none;border:0;color:var(--m);font:600 13px Inter;cursor:pointer;padding:6px}.lnk:hover{text-decoration:underline}
+.acct{display:flex;align-items:center;gap:10px;padding:5px 14px 5px 6px;border:1px solid var(--bd);border-radius:999px;background:var(--panel);margin-right:2px;max-width:270px}
+.acct[hidden]{display:none}
+.av{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;background:linear-gradient(135deg,var(--m),color-mix(in srgb,var(--m) 55%,#000));color:#fff;font:700 13px Inter;flex:0 0 auto}
+.acm{display:grid;line-height:1.25;min-width:0}.acm b{font:700 12.5px Inter;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}.acm small{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#gOffBtn svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.gom{display:grid;line-height:1.25}.gom small{font-size:11px;color:var(--mut);font-weight:500;margin-top:1px;word-break:break-all}
+@media screen and (max-width:900px){.acct{max-width:100%;flex:1 1 100%;order:-1}}
 </style></head>
 <body data-t="invoice">
 <header class="top">
@@ -465,6 +482,7 @@ html[data-theme] .empty{border-radius:20px}
    <div class="pop" role="menu">
     <div class="mobsave" id="mobSave"><small>Save PDFs to</small></div>
     <button class="mi" id="themeBtn" role="menuitem"><svg class="moon" viewBox="0 0 24 24"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg><svg class="sun" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg><span id="themeLbl">Dark mode</span></button>
+    <button class="mi" id="gOutMenu" role="menuitem" hidden><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg><span class="gom">Sign out of Google<small id="gOutMail"></small></span></button>
     <div class="msep ed"></div>
     <button class="mi ed" id="newBtn" title="Start a fresh document"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>New document</button>
     <button class="mi ed" id="xlsBtn"><svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h8"/></svg>Export to Excel</button>
@@ -557,7 +575,7 @@ html[data-theme] .empty{border-radius:20px}
 </main>
 <section id="libv"><div class="lw">
  <div class="lh"><div><h2>Library</h2><small id="libSub">No folder selected</small></div><span class="sp"></span>
-  <button class="btn" id="impBtn">Open a PDF…</button><button class="btn" id="dlAllBtn" hidden title="Download every invoice and quotation in your Drive folder as one ZIP file"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Download all</button><button class="btn" id="upBtn" hidden>Upload PDFs to Drive</button><button class="btn" id="rescanBtn" hidden>Refresh</button><button class="btn" id="gSetBtn" hidden>Client ID</button><button class="btn" id="gOffBtn" hidden>Disconnect</button><button class="btn pri" id="dirBtn2">Choose folder</button></div>
+  <div class="acct" id="acct" hidden><span class="av" id="acAv"></span><span class="acm"><b id="acName"></b><small id="acMail"></small></span></div><button class="btn" id="impBtn">Open a PDF…</button><button class="btn" id="dlAllBtn" hidden title="Download every invoice and quotation in your Drive folder as one ZIP file"><svg viewBox="0 0 24 24"><path d="M12 3v12m0 0-4-4m4 4 4-4M4 21h16"/></svg>Download all</button><button class="btn" id="upBtn" hidden>Upload PDFs to Drive</button><button class="btn" id="rescanBtn" hidden>Refresh</button><button class="btn" id="gOffBtn" hidden title="Sign out of Google Drive"><svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>Sign out</button><button class="btn pri" id="dirBtn2">Choose folder</button></div>
  <div class="empty" id="libEmpty"></div>
  <div id="libMain" hidden class="lw" style="max-width:none">
   <div class="stats" id="stats"></div>
@@ -773,7 +791,7 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,i,em');
  else if(t.dataset.src)setSrc(t.dataset.src)
  else if(t.dataset.act==='choose'||t.dataset.act==='gconn')topAction()
  else if(t.dataset.act==='grant')grant()
- else if(t.dataset.act==='savecid')saveCid()
+ else if(t.dataset.act==='gswitch')gSwitch()
  else if(t.dataset.ldel){const r=LIB.find(x=>x.id===t.dataset.ldel);if(r)delRec(r)}
  else if(t.dataset.ls){S.logoH=+t.dataset.ls;update()}
  else if(t.dataset.lconv){const r=LIB.find(x=>x.id===t.dataset.lconv);if(r)convertRec(r)}
@@ -876,11 +894,11 @@ $('#xlsBtn').onclick=()=>{try{const C=calc(),inv=S.type==='invoice',n=docNum(),s
 /* ===== Library / storage (computer folder + Google Drive) ===== */
 const FSA=!!window.showDirectoryPicker;
 const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(_){return null}};
-/* Paste your Google OAuth Client ID here, or leave empty and paste it in the app (Library > Google Drive). */
-const GOOGLE_CLIENT_ID='';
+/* Google OAuth Client ID (Web application). Users never see any set-up screen; they just sign in with Google. */
+const GOOGLE_CLIENT_ID='417423939661-jacatr3l1l4d3e5fclrdj4r785ce7hq8.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.file',API='https://www.googleapis.com/drive/v3',FOLDER='Billing Studio';
-let SRC=ls('bs_src')==='drive'?'drive':'local',DIR=null,LIB=[],needPerm=false,scanning=false,gisP=null,GD={tok:'',exp:0,email:ls('bs_gemail')||'',folder:''};
-const CID=()=>GOOGLE_CLIENT_ID||ls('bs_cid')||'',gConnected=()=>!!ls('bs_gon'),gValid=()=>!!(GD.tok&&Date.now()<GD.exp-60000);
+let SRC=ls('bs_src')==='drive'?'drive':'local',DIR=null,LIB=[],needPerm=false,scanning=false,gisP=null,GD={tok:'',exp:0,email:ls('bs_gemail')||'',name:ls('bs_gname')||'',folder:''};
+const CID=()=>GOOGLE_CLIENT_ID,gConnected=()=>!!ls('bs_gon'),gValid=()=>!!(GD.tok&&Date.now()<GD.exp-60000);
 const canWrite=()=>SRC==='local'&&!!(DIR&&DIR.getFileHandle);
 const idb=(m,k,v)=>new Promise((res,rej)=>{const r=indexedDB.open('billing_studio',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const t=r.result.transaction('kv',m==='get'?'readonly':'readwrite'),o=t.objectStore('kv'),q=m==='get'?o.get(k):m==='put'?o.put(v,k):o.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}});
 async function perm(ask){if(!DIR)return false;if(!DIR.queryPermission)return true;const o={mode:'readwrite'};if(await DIR.queryPermission(o)==='granted')return true;return !!ask&&(await DIR.requestPermission(o))==='granted'}
@@ -889,7 +907,7 @@ async function readPayload(file){const rx=/BSDATA:([A-Za-z0-9+\/=]+)/;
   if(m){try{return dec(m[1])}catch(_){return null}}if(!n||file.size<=n)break}return null}
 function dirUI(){const d=SRC==='drive';$$('#srcSeg button').forEach(b=>b.classList.toggle('on',b.dataset.src===SRC));
  $('#dirTxt').textContent=d?(gConnected()?(GD.email||'Google Drive'):'Connect Drive'):(DIR?DIR.name:'Choose folder');
- $('#dirBtn').title=d?(gConnected()?'Connected to Google Drive'+(GD.email?' as '+GD.email:'')+' · PDFs go to the “'+FOLDER+'” folder':'Sign in with Google to save PDFs to your Drive'):(DIR?'PDFs are saved to “'+DIR.name+'”. Click to change folder.':'Choose the folder where PDFs are saved');$('#dirBtn').hidden=!d&&!FSA}
+ $('#dirBtn').title=d?(gConnected()?'Connected to Google Drive'+(GD.email?' as '+GD.email:'')+' · PDFs go to the “'+FOLDER+'” folder':'Sign in with Google to save PDFs to your Drive'):(DIR?'PDFs are saved to “'+DIR.name+'”. Click to change folder.':'Choose the folder where PDFs are saved');$('#dirBtn').hidden=!d&&!FSA;if(typeof acctUI==='function')acctUI()}
 async function indexOne(handle,name){const f=await handle.getFile();LIB=LIB.filter(r=>r.id!==name);LIB.push({id:name,name,handle,lm:f.lastModified,size:f.size,data:await readPayload(f)});renderLib()}
 
 /* --- Google Drive --- */
@@ -936,7 +954,7 @@ async function gConnect(){
  if(!/^https?:$/.test(location.protocol)){toast('Google sign-in only works when this page is hosted at an https:// address (or http://localhost).','#dc2626');return false}
  if(!CID()){setMode('lib');renderLib();toast('Add your Google Client ID first (one-time setup)','#d97706');return false}
  try{await gAuth(!gConnected());ls('bs_gon','1');
-  try{const a=await(await gapi(API+'/about?fields=user')).json();GD.email=(a.user&&a.user.emailAddress)||'';ls('bs_gemail',GD.email)}catch(_){}
+  try{const a=await(await gapi(API+'/about?fields=user')).json();GD.email=(a.user&&a.user.emailAddress)||'';GD.name=(a.user&&a.user.displayName)||'';ls('bs_gemail',GD.email);ls('bs_gname',GD.name)}catch(_){}
   needPerm=false;dirUI();return true}
  catch(er){gErr(er);return false}}
 async function gScan(interactive){
@@ -945,13 +963,13 @@ async function gScan(interactive){
   needPerm=false;scanning=true;renderLib();LIB=(await gList()).map(gRec)}
  catch(er){if(/^drive/.test(er.message||''))gErr(er);else{needPerm=true;if(interactive&&er.message!=='popup_closed')gErr(er)}}
  scanning=false;renderLib()}
-function gOff(){if(!confirm('Disconnect Google Drive?\n\nYour PDFs stay in your Drive. You will need to sign in again to use them here.'))return;
- try{if(GD.tok&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(_){}
- GD={tok:'',exp:0,email:'',folder:''};ls('bs_gon',null);ls('bs_gemail',null);LIB=[];needPerm=false;dirUI();renderLib();toast('Disconnected from Google Drive')}
-function saveCid(){const v=($('#cidIn')?.value||'').trim();if(!/\.apps\.googleusercontent\.com$/.test(v)){toast('That doesn’t look like a Client ID. It ends in .apps.googleusercontent.com','#dc2626');return}
- ls('bs_cid',v);GD.tok='';renderLib();toast('Client ID saved')}
-$('#gSetBtn').onclick=()=>{const v=prompt('Google OAuth Client ID',CID());if(v===null)return;ls('bs_cid',v.trim());GD={tok:'',exp:0,email:'',folder:''};ls('bs_gon',null);ls('bs_gemail',null);LIB=[];needPerm=false;dirUI();renderLib()};
-$('#gOffBtn').onclick=gOff;
+function gOff(){try{if(GD.tok&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(_){}
+ GD={tok:'',exp:0,email:'',name:'',folder:''};ls('bs_gon',null);ls('bs_gemail',null);ls('bs_gname',null);LIB=[];needPerm=false;scanning=false;dirUI();renderLib();toast('Signed out of Google Drive')}
+function gSwitch(){gOff();topAction()}
+function acctUI(){const on=gConnected()&&!!CID(),dr=SRC==='drive';
+ $('#gOutMenu').hidden=!on;$('#gOutMail').textContent=GD.email||'';
+ $('#acct').hidden=!(on&&dr);if(on){const nm=GD.name||(GD.email||'').split('@')[0]||'Google account';$('#acAv').textContent=(nm[0]||'G').toUpperCase();$('#acName').textContent=nm;$('#acMail').textContent=GD.email||''}}
+$('#gOffBtn').onclick=gOff;$('#gOutMenu').onclick=gOff;
 /* --- Download everything from Google Drive as one ZIP --- */
 const CRC32=(()=>{const t=new Uint32Array(256);for(let n=0;n<256;n++){let c=n;for(let k=0;k<8;k++)c=c&1?0xEDB88320^(c>>>1):c>>>1;t[n]=c>>>0}return b=>{let c=0xFFFFFFFF;for(let i=0;i<b.length;i++)c=t[(c^b[i])&255]^(c>>>8);return(c^0xFFFFFFFF)>>>0}})();
 function makeZip(files){const enc=new TextEncoder(),parts=[],cen=[];let off=0;
@@ -1030,26 +1048,18 @@ $('#impBtn').onclick=()=>$('#impIn').click();
 $('#impIn').onchange=async ev=>{const f=ev.target.files[0];ev.target.value='';if(!f)return;const d=await readPayload(f);if(d)openRec(d,null);else toast('That PDF wasn’t created by Billing Studio, so there is no data to load.','#d97706')};
 const S1=r=>r.data?.sum||{date:'',client:r.name,total:0,doc:r.name};
 const SORTS={new:(a,b)=>b.date.localeCompare(a.date)||b.doc.localeCompare(a.doc),old:(a,b)=>(a.date||'9999').localeCompare(b.date||'9999')||a.doc.localeCompare(b.doc),high:(a,b)=>b.total-a.total,low:(a,b)=>a.total-b.total,client:(a,b)=>a.client.localeCompare(b.client),doc:(a,b)=>a.doc.localeCompare(b.doc)};
-function setupPanel(){const og=/^https?:$/.test(location.protocol)?location.origin:null;
- return`<h3>Set up Google Drive (one time)</h3><p>Google needs to know this app belongs to you. It’s free and takes about 10 minutes.</p><ol class="steps">
-<li>Open <b>console.cloud.google.com</b> and create a project.</li>
-<li><b>APIs &amp; Services → Library</b>: enable <b>Google Drive API</b>.</li>
-<li><b>OAuth consent screen</b> (Google Auth Platform): choose <b>External</b>, add the scope <code>…/auth/drive.file</code>, and add each Google account that will sign in as a <b>Test user</b> (or publish the app).</li>
-<li><b>Credentials → Create credentials → OAuth client ID → Web application</b>. Under <b>Authorised JavaScript origins</b> add ${og?`<code>${e(og)}</code>`:'the https:// address where you host this page'}.</li>
-<li>Paste the Client ID here:</li></ol>
-${og?'':'<p class="warn">This page is open from a file on your computer. Google sign-in only works when the page is hosted at an https:// address (or http://localhost).</p>'}
-<div class="cid"><input id="cidIn" placeholder="1234567890-abc….apps.googleusercontent.com" autocomplete="off"><button class="btn pri" data-act="savecid">Save</button></div>`}
+function signInCard(){const ok=/^https?:$/.test(location.protocol);
+ return`<div class="gic"><svg viewBox="0 0 24 24"><path d="M7 18a4.5 4.5 0 0 1-.6-8.96A6 6 0 0 1 18 8.5a4 4 0 0 1-.5 9.5z"/></svg></div><h3>Sign in to open your library</h3><p>Use your Gmail or Google account to save invoices and quotations to your own Google Drive and open them from any device.</p><button class="gbtn" data-act="gconn"><svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg><span>Sign in with Google</span></button><ul class="gnote"><li>Private to you. Everyone sees only their own files</li><li>Saved in a “${FOLDER}” folder in your Drive</li></ul>${ok?'':'<p class="warn">Google sign-in only works when this page is opened from its https:// web address, not from a file on your computer.</p>'}`}
 function renderLib(){
  const dr=SRC==='drive',conn=dr&&gConnected()&&!!CID();
  $('#libCnt').textContent=LIB.length||'';
- $('#dirBtn2').textContent=dr?'Connect Google Drive':(DIR?'Change folder':'Choose folder');$('#dirBtn2').hidden=dr&&(conn||!CID());
- $('#libSub').textContent=dr?'Google Drive · “'+FOLDER+'” folder'+(GD.email&&conn?' · '+GD.email:'')+(LIB.length?' · '+LIB.length+' PDF'+(LIB.length>1?'s':''):''):(DIR?DIR.name+(DIR.readonly?' · read-only (this browser can’t save into folders)':'')+(LIB.length?' · '+LIB.length+' PDF'+(LIB.length>1?'s':''):''):'No folder selected');
- $('#rescanBtn').hidden=!(dr?conn&&!needPerm:DIR&&!needPerm);$('#upBtn').hidden=!(dr&&conn&&!needPerm);$('#dlAllBtn').hidden=!(dr&&conn&&!needPerm&&LIB.length);$('#gSetBtn').hidden=!dr;$('#gOffBtn').hidden=!conn;
+ $('#dirBtn2').textContent=dr?'Connect Google Drive':(DIR?'Change folder':'Choose folder');$('#dirBtn2').hidden=dr;acctUI();
+ $('#libSub').textContent=dr?'Google Drive · “'+FOLDER+'” folder'+(LIB.length?' · '+LIB.length+' PDF'+(LIB.length>1?'s':''):''):(DIR?DIR.name+(DIR.readonly?' · read-only (this browser can’t save into folders)':'')+(LIB.length?' · '+LIB.length+' PDF'+(LIB.length>1?'s':''):''):'No folder selected');
+ $('#rescanBtn').hidden=!(dr?conn&&!needPerm:DIR&&!needPerm);$('#upBtn').hidden=!(dr&&conn&&!needPerm);$('#dlAllBtn').hidden=!(dr&&conn&&!needPerm&&LIB.length);$('#gOffBtn').hidden=!conn;
  let msg='';
  if(dr){
-  if(!CID())msg=setupPanel();
-  else if(!gConnected())msg='<h3>Connect your Google Drive</h3><p>Sign in with Google and your invoices and quotations are saved into a “'+FOLDER+'” folder in your Drive. Anyone who signs in sees only their own files.</p><button class="btn pri" data-act="gconn">Connect Google Drive</button>';
-  else if(needPerm)msg='<h3>Reconnect to Google Drive</h3><p>Google sign-ins expire after about an hour. Click below to continue as '+e(GD.email||'your account')+'.</p><button class="btn pri" data-act="grant">Reconnect</button>';
+  if(!gConnected())msg=signInCard();
+  else if(needPerm)msg='<h3>Welcome back</h3><p>For your security Google sign-ins expire after about an hour. Continue as <b>'+e(GD.email||'your account')+'</b>.</p><button class="btn pri" data-act="grant">Continue</button><button class="lnk" data-act="gswitch">Use a different account</button>';
   else if(scanning&&!LIB.length)msg='<h3>Reading your Drive…</h3>';
   else if(!LIB.length)msg='<h3>No PDFs in your Drive folder yet</h3><p>Save an invoice or quotation with “Save PDF”, or use “Upload PDFs to Drive” to bring in ones you already have.</p>'}
  else{
@@ -1057,8 +1067,8 @@ function renderLib(){
   else if(needPerm)msg=`<h3>Allow access to “${e(DIR.name)}”</h3><p>Your browser needs your permission again before it can read and save to this folder.</p><button class="btn pri" data-act="grant">Allow access</button>`;
   else if(scanning&&!LIB.length)msg='<h3>Reading PDFs…</h3>';
   else if(!LIB.length)msg='<h3>No PDFs in this folder yet</h3><p>Save an invoice or quotation with “Save PDF” and it will appear here.</p>'}
- const ci=$('#cidIn'),keep=ci?ci.value:'';
- $('#libEmpty').hidden=!msg;if($('#libEmpty').dataset.m!==msg){$('#libEmpty').innerHTML=msg;$('#libEmpty').dataset.m=msg;if(keep&&$('#cidIn'))$('#cidIn').value=keep}$('#libMain').hidden=!!msg;if(msg)return;
+
+ $('#libEmpty').hidden=!msg;if($('#libEmpty').dataset.m!==msg){$('#libEmpty').innerHTML=msg;$('#libEmpty').dataset.m=msg}$('#libMain').hidden=!!msg;if(msg)return;
  const cos=[...new Set(LIB.map(r=>r.data?.sum.company).filter(Boolean))].sort(),sel=$('#fCo'),cur=sel.value,sig=cos.join('|');
  if(sel.dataset.sig!==sig){sel.innerHTML='<option value="all">All companies</option>'+cos.map(c=>`<option>${e(c)}</option>`).join('');sel.dataset.sig=sig;sel.value=cos.includes(cur)?cur:'all'}
  const q=$('#q').value.toLowerCase().split(/\s+/).filter(Boolean),ty=$('#fType').value,sf=$('#fStat').value,co=sel.value,from=$('#fFrom').value,to=$('#fTo').value;
