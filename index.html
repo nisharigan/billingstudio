@@ -1016,8 +1016,8 @@ html{touch-action:pan-y}
  <div class="seg" id="pmSeg" style="display:flex"><button data-pm="package" class="on" style="flex:1">Package + add-ons</button><button data-pm="items" style="flex:1">Line items</button></div>
  <div id="pkgBox" class="bx">
  <div class="g"><label class="f s2">Package name<input data-p="pkg.name" placeholder="Full day wedding photography"></label>
- <label class="f">Includes<input data-p="pkg.inc" placeholder="40 page album, 2 photographers"></label>
- <label class="f">Base amount<input type="number" data-p="pkg.base" placeholder="250000"></label></div>
+ <label class="f s2">Includes<textarea data-p="pkg.inc" rows="3" placeholder="• 2 Photographers&#10;• 40 page album&#10;• Online gallery"></textarea></label>
+ <label class="f s2">Base amount<input type="number" data-p="pkg.base" placeholder="250000"></label></div>
  <div class="h">Add-ons</div><div id="l-addons"></div><button class="add" data-add="addons">+ Add item</button>
  </div>
  <div id="itemsBox" class="bx" hidden>
@@ -1362,11 +1362,11 @@ function render(){const C=calc();$('#doc').className='t-'+(S.tpl||'standard');$(
  /* sticky live editor bar + payment progress bar */
  const inv=S.type==='invoice',totStr=money(C.total),over=inv&&!S.paid&&C.bal>0.5&&S.dueDate&&S.dueDate<today();
  $('#ebDoc').textContent=docNum();
- const stEl=$('#ebStat'),ebTot=$('#ebTot');
+ const stEl=$('#ebStat'),ebTot=$('#edTot');
  if(inv){stEl.textContent=S.paid||(C.total>0&&C.bal<=0)?'Paid':over?'Overdue':C.paid>0?'Partial':'Unpaid';stEl.className='eb-pill '+(S.paid||(C.total>0&&C.bal<=0)?'ok':'warn')}
  else{stEl.textContent=S.convertedTo?'Converted':'Quotation';stEl.className='eb-pill'}
- if(lastTotStr&&lastTotStr!==totStr){ebTot.classList.remove('bump');void ebTot.offsetWidth;ebTot.classList.add('bump');setTimeout(()=>ebTot.classList.remove('bump'),260)}
- ebTot.textContent=totStr;lastTotStr=totStr;
+ if(ebTot){if(lastTotStr&&lastTotStr!==totStr){ebTot.classList.remove('bump');void ebTot.offsetWidth;ebTot.classList.add('bump');setTimeout(()=>ebTot.classList.remove('bump'),260)}
+ ebTot.textContent=totStr}lastTotStr=totStr;
  const pct=C.total>0?Math.min(100,Math.max(0,Math.round(C.paid/C.total*100))):(S.paid?100:0);
  $('#payBarLbl').textContent=pct+'% paid ('+money(C.paid)+')';
  $('#payBarBal').textContent=S.paid?'Paid in full':'Balance: '+money(C.bal);
@@ -1643,7 +1643,8 @@ function setMode(m){document.body.classList.toggle('lib',m==='lib');$$('#viewSeg
  if(m==='lib'){renderLib();if(SRC==='drive'?gConnected():DIR)scan(true)}else setTimeout(fit,0)}
 function openRec(data,name){if(dirty&&!confirm('Replace the document currently in the editor?\nUnsaved changes will be lost.'))return false;
  const st=data.state||{},d=defaults(),keep={logo:S.logo,logoW:S.logoW,logoH:S.logoH,logoOpaque:S.logoOpaque};
- S=Object.assign(d,st,{ag:{...d.ag,...st.ag},show:{...d.show,...st.show},client:{...d.client,...st.client},pkg:{...d.pkg,...st.pkg},bank:{...d.bank,...st.bank},costs:Array.isArray(st.costs)?st.costs:[]},keep);
+ S=Object.assign(d,st,{ag:{...d.ag,...st.ag},show:{...d.show,...st.show},client:{...d.client,...st.client},pkg:{...d.pkg,...st.pkg},bank:{...d.bank,...st.bank}},keep);
+ ['days','addons','discs','costs','items','insts'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.cur)S.cur=DEFCUR;
  loadedFrom=name?SRC+':'+name:null;setMode('ed');lists();update();dirty=false;toast('Loaded '+(data.sum?.doc||'document'));return true}
 async function editRec(r){let d=r.data;
  if(r.gid&&!(d&&d.state)){$('#load').textContent='Opening…';$('#load').classList.add('show');
@@ -2316,11 +2317,8 @@ addEventListener('keydown',ev=>{
  if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();if(!document.body.classList.contains('lib'))openTplMdl(null)}
 });
 
-const afterSplash=fn=>{let done=false;const run=()=>{if(done)return;done=true;clearInterval(t);setTimeout(fn,120)};
- const t=setInterval(()=>{const sp=document.getElementById('splash');if(!sp||sp.classList.contains('out'))run()},80);
- setTimeout(run,2400)};
-function initProfile(){renderCoUI();if(PROFILE){if(!(S.ag.name||'').trim())applyProfile(PROFILE);renderBizRow()}else{renderBizRow();try{sessionStorage.removeItem('bs_ob_later')}catch(_){}if(!obSkipped)afterSplash(()=>openOb('first'))}}
-lists();update();document.fonts.ready.then(fit);initProfile();dirty=!!(S.client.name||S.pkg.name||S.pkg.base);dirUI();renderLib();
+function initProfile(){try{renderCoUI()}catch(_){}if(PROFILE){if(!(S.ag.name||'').trim())applyProfile(PROFILE);renderBizRow()}else{renderBizRow();try{sessionStorage.removeItem('bs_ob_later')}catch(_){}if(!obSkipped)openOb('first')}}
+try{lists();update()}catch(err){console.error(err)}try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit)}catch(_){}initProfile();dirty=!!(S.client.name||S.pkg.name||S.pkg.base);try{dirUI();renderLib()}catch(err){console.error(err)}
 </script><script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn'),l=document.getElementById('themeLbl');
 const meta=()=>{const d=r.getAttribute('data-theme')==='dark';l.textContent=d?'Light mode':'Dark mode';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=d?'#171a21':'#ffffff'};
@@ -2363,6 +2361,7 @@ ed.addEventListener('toggle',e=>{const d=e.target;if(!d||d.tagName!=='DETAILS'||
  const ready=new Promise(r=>{if(document.readyState==='complete')r();else addEventListener('load',r,{once:true})});
  Promise.race([ready,new Promise(r=>setTimeout(r,3200))]).then(()=>{const w=Math.max(0,MIN-(performance.now()-t0));
   setTimeout(()=>{d.classList.add('go');if(sp){sp.classList.add('out');setTimeout(()=>sp.remove(),650)}
+   if(typeof PROFILE!=='undefined'&&!PROFILE&&typeof obSkipped!=='undefined'&&!obSkipped&&typeof openOb==='function')openOb('first');
    setTimeout(()=>d.classList.remove('boot','go'),1900)},w)});
  const IC={'Document':'M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8zM14 3v5h5M9 13h6M9 17h6','Client':'M12 4a4 4 0 1 0 0 8 4 4 0 0 0 0-8zM4 21c0-4 3.6-7 8-7s8 3 8 7','Event & schedule':'M5 5h14a2 2 0 0 1 2 2v12a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM3 10h18M8 3v4M16 3v4','Pricing':'M20.6 13.4l-7.2 7.2a2 2 0 0 1-2.8 0L3 13V3h10l7.6 7.6a2 2 0 0 1 0 2.8zM7.5 7.5h.01','Internal costs & margin':'M3 17l6-6 4 4 8-8M17 7h4v4','Payments':'M4 5h16a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2zM2 10h20M6 15h4','Bank details':'M3 10l9-6 9 6M5 10v8M9 10v8M15 10v8M19 10v8M3 21h18','Terms & advance':'M9 4h6l1 2h3a1 1 0 0 1 1 1v13a1 1 0 0 1-1 1H5a1 1 0 0 1-1-1V7a1 1 0 0 1 1-1h3zM9 13l2 2 4-4','Notes':'M4 20h4L19 9a2.8 2.8 0 0 0-4-4L4 16zM13.5 6.5l4 4','Business details':'M5 7h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V9a2 2 0 0 1 2-2zM9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18','Design':'M12 3a9 9 0 1 0 0 18c1.1 0 2-.9 2-2 0-.5-.2-1-.5-1.4-.3-.4-.5-.8-.5-1.3 0-1.1.9-2 2-2h2.4A3.6 3.6 0 0 0 21 11.4C21 6.8 17 3 12 3z'};
  document.querySelectorAll('#edit>details>summary').forEach(sm=>{const k=sm.firstChild&&sm.firstChild.textContent.trim(),p=IC[k];
