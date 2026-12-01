@@ -881,6 +881,52 @@ html{touch-action:pan-y}
  .evitem small{color:var(--mut);font-size:11.5px;display:block;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
  .evitem-ft{display:flex;align-items:center;justify-content:space-between;gap:8px;padding-top:6px;border-top:1px solid var(--bd);font-size:11.5px}
  .evitem-ft .btn{height:28px;padding:0 10px;font-size:11.5px;border-radius:8px}
+ /* Redesigned Cloud / Storage & Online-Offline Header Control */
+ .cmenu{position:relative}
+ .cbtn{height:36px;padding:0 12px;border:1px solid var(--bd);background:var(--panel);color:var(--ink);border-radius:999px;display:inline-flex;align-items:center;gap:8px;font:600 12.5px Inter;box-shadow:var(--sh1);transition:all .18s var(--ease);max-width:255px}
+ .cbtn:hover{border-color:color-mix(in srgb,var(--m) 45%,var(--bd));background:var(--panel2);transform:translateY(-1px);box-shadow:var(--sh2)}
+ .cbtn.warn{border-color:rgba(245,158,11,.48);background:color-mix(in srgb,#f59e0b 8%,var(--panel))}
+ .ndot{width:8px;height:8px;border-radius:50%;background:#10b981;box-shadow:0 0 0 3px rgba(16,185,129,.2);flex-shrink:0;transition:background .2s,box-shadow .2s}
+ .ndot.warn{background:#f59e0b;box-shadow:0 0 0 3px rgba(245,158,11,.24);animation:rvPulse 2s infinite}
+ .ndot.off{background:#ef4444;box-shadow:0 0 0 3px rgba(239,68,68,.22)}
+ .cico{display:inline-flex;align-items:center;justify-content:center;width:18px;height:18px;flex-shrink:0}
+ .cico svg{width:15px;height:15px;display:block}
+ .cico-av{width:19px;height:19px;border-radius:50%;background:linear-gradient(135deg,var(--m),color-mix(in srgb,var(--m) 65%,#000));color:#fff;font:800 10px Inter;display:grid;place-items:center}
+ .clbl{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .ctag{font:700 10px Inter;padding:2px 7px;border-radius:999px;background:color-mix(in srgb,var(--m) 12%,var(--panel));color:var(--m);white-space:nowrap;flex-shrink:0}
+ .ctag.warn{background:rgba(245,158,11,.18);color:#d97706}
+ .ctag.off{background:rgba(239,68,68,.15);color:#dc2626}
+ html[data-theme=dark] .ctag.warn{color:#fbbf24}
+ html[data-theme=dark] .ctag.off{color:#fca5a5}
+ .cbtn .chev{width:13px;height:13px;stroke:var(--mut);fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;flex-shrink:0;transition:transform .18s}
+ .cmenu.open .cbtn .chev{transform:rotate(180deg)}
+ .cpop{position:absolute;right:0;top:calc(100% + 9px);width:320px;background:var(--panel);border:1px solid var(--bd);border-radius:16px;box-shadow:0 18px 44px -10px rgba(15,23,42,.26);padding:12px;display:none;gap:10px;z-index:75;animation:pop .14s ease-out;transform-origin:top right}
+ html[data-theme=dark] .cpop{box-shadow:0 20px 48px rgba(0,0,0,.6)}
+ .cmenu.open .cpop{display:grid}
+ .cl-stat{display:flex;align-items:flex-start;justify-content:space-between;gap:10px;padding:10px 11px;border-radius:12px;background:var(--panel2);border:1px solid var(--bd)}
+ .cl-stat-l{display:flex;gap:9px;align-items:flex-start;min-width:0}
+ .cl-stat-l .ndot{margin-top:4px}
+ .cl-stat-l b{display:block;font:700 12.5px Inter;color:var(--ink)}
+ .cl-stat-l small{display:block;font-size:11px;color:var(--mut);line-height:1.4;margin-top:2px;word-break:break-word}
+ .cl-cards{display:grid;gap:7px}
+ .cl-card{width:100%;text-align:left;border:1.5px solid var(--bd);background:var(--panel);border-radius:12px;padding:10px 11px;display:flex;align-items:center;gap:10px;transition:all .16s var(--ease);color:var(--ink)}
+ .cl-card:hover:not(:disabled){border-color:color-mix(in srgb,var(--m) 45%,var(--bd));background:var(--panel2)}
+ .cl-card.on{border-color:var(--m);background:color-mix(in srgb,var(--m) 7%,var(--panel));box-shadow:0 0 0 3px var(--ring)}
+ .cl-card:disabled{opacity:.52;cursor:not-allowed}
+ .cl-card-ic{width:32px;height:32px;border-radius:9px;background:var(--panel2);border:1px solid var(--bd);display:grid;place-items:center;flex-shrink:0}
+ .cl-card-ic svg{width:17px;height:17px}
+ .cl-card-m{flex:1;min-width:0}
+ .cl-card-t{display:flex;align-items:center;gap:6px}
+ .cl-card-t b{font:700 12.5px Inter}
+ .cl-card-t span{font:700 9.5px Inter;padding:1px 6px;border-radius:999px;background:color-mix(in srgb,var(--m) 13%,var(--panel));color:var(--m)}
+ .cl-card-m small{display:block;font-size:11px;color:var(--mut);margin-top:1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .cl-chk{width:16px;height:16px;border-radius:50%;border:1.5px solid var(--bd);display:grid;place-items:center;flex-shrink:0}
+ .cl-card.on .cl-chk{background:var(--m);border-color:var(--m)}
+ .cl-card.on .cl-chk::after{content:'';width:6px;height:6px;border-radius:50%;background:#fff}
+ .cl-acts{display:flex;gap:7px;flex-wrap:wrap;padding-top:2px}
+ .cl-acts .btn{flex:1;justify-content:center;height:34px;font-size:12px;border-radius:9px}
+ .cl-acts .lnk{font-size:11.5px;padding:4px 6px}
+ .mobsave .cmenu{width:100%}.mobsave .cbtn{width:100%;max-width:none;justify-content:flex-start}.mobsave .cbtn .chev{margin-left:auto}.mobsave .cpop{position:static;width:100%;margin-top:8px;box-shadow:none}
  @media screen and (max-width:900px){
   .tgrid,.profit-grid,.cli-kpis{grid-template-columns:1fr}
   .lgrid{grid-template-columns:repeat(2,1fr)}
@@ -923,14 +969,22 @@ html{touch-action:pan-y}
  </div>
  <div class="tr">
   <span class="saved ed" id="saved">Draft saves automatically</span>
-  <div class="seg sm" id="srcSeg" title="Where PDFs are saved"><button data-src="local" class="on">Computer</button><button data-src="drive">Google Drive</button></div>
-  <button class="btn dirb" id="dirBtn" title="Folder where PDFs are saved"><svg viewBox="0 0 24 24"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg><span id="dirTxt">Choose folder</span></button>
+  <div class="cmenu" id="cloudMenu">
+   <button type="button" class="cbtn" id="cloudBtn" aria-haspopup="true" aria-expanded="false" title="Internet status, Google Drive &amp; Computer storage">
+    <span class="ndot" id="netDot"></span>
+    <span class="cico" id="cloudIco"></span>
+    <span class="clbl" id="cloudLbl">Google Drive</span>
+    <span class="ctag" id="cloudTag" hidden></span>
+    <svg class="chev" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></svg>
+   </button>
+   <div class="cpop" id="cloudPop" role="dialog" aria-label="Connection and storage"></div>
+  </div>
   <span class="vsep ed"></span>
   <button class="btn pvbtn ed" id="pvBtn">Preview</button>
   <div class="menu" id="moreMenu">
     <button class="btn" id="moreBtn" aria-haspopup="true" aria-expanded="false" title="Settings"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>Settings</button>
     <div class="pop" role="menu">
-     <div class="mobsave" id="mobSave"><small>Save PDFs to</small></div>
+     <div class="mobsave" id="mobSave"><small>Connection &amp; Storage</small></div>
      <div class="ml"><span>Company</span><em id="coCnt"></em></div>
      <div class="colist" id="coMenuList" role="group" aria-label="Companies"></div>
      <button class="mi" id="coAddMenu" role="menuitem"><svg viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></svg>Add company</button>
@@ -1377,12 +1431,13 @@ function render(){const C=calc();$('#doc').className='t-'+(S.tpl||'standard');$(
  $('#pfMarPct').textContent=C.margin+'%';
  $('#pfBarFill').style.width=Math.max(0,Math.min(100,C.margin))+'%';
  fit()}
-let st,dirty=false,loadedFrom=null,toastTm=null;
-function save(){try{syncActive()}catch(_){}try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').classList.remove('dirty');$('#saved').textContent='Saved just now'}catch(_){$('#saved').textContent='Could not save draft (logo too large?)'}}
+let st,dsT,dirty=false,loadedFrom=null,toastTm=null;
+function save(){try{syncActive()}catch(_){}try{localStorage.setItem(KEY,JSON.stringify(S));$('#saved').classList.remove('dirty');$('#saved').textContent='Saved just now'}catch(_){$('#saved').textContent='Could not save draft (logo too large?)'}
+ if(typeof PROFILE!=='undefined'&&PROFILE&&typeof driveSync==='function'){clearTimeout(dsT);dsT=setTimeout(driveSync,1800)}}
 const update=()=>{sync();render();$('#saved').classList.add('dirty');$('#saved').textContent='Saving…';clearTimeout(st);st=setTimeout(save,300)};
-function toast(m,c,undo){const t=$('#toast');t.innerHTML='';t.appendChild(document.createTextNode(m));
- if(typeof undo==='function'){const b=document.createElement('button');b.className='tundo';b.textContent='Undo';b.onclick=()=>{t.classList.remove('show');undo()};t.appendChild(b)}
- t.style.background=c||'#14161c';t.classList.add('show');clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),undo?5200:3200)}
+function toast(m,c,undo,lbl){const t=$('#toast');t.innerHTML='';t.appendChild(document.createTextNode(m));
+ if(typeof undo==='function'){const b=document.createElement('button');b.className='tundo';b.textContent=lbl||'Undo';b.onclick=()=>{t.classList.remove('show');undo()};t.appendChild(b)}
+ t.style.background=c||'#14161c';t.classList.add('show');clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),undo?5600:3200)}
 /* events */
 document.addEventListener('input',ev=>{const t=ev.target;
  if(t.dataset.p){set(S,t.dataset.p,t.type==='checkbox'?t.checked:t.value);dirty=true}
@@ -1398,7 +1453,8 @@ document.addEventListener('click',ev=>{const t=ev.target.closest('button,i,em');
  else if(t.dataset.type){S.type=t.dataset.type;dirty=true;$('#doc').classList.remove('pulse');void $('#doc').offsetWidth;$('#doc').classList.add('pulse');update()}
  else if(t.dataset.c){S.brand=t.dataset.c;dirty=true;update()}
  else if(t.dataset.mode)setMode(t.dataset.mode)
- else if(t.dataset.src)setSrc(t.dataset.src)
+ else if(t.dataset.src)setSrc(t.dataset.src,{manual:true})
+ else if(t.dataset.act==='uselocal'){setSrc('local',{manual:true});if(FSA&&!DIR)chooseDir()}
  else if(t.dataset.act==='choose'||t.dataset.act==='gconn')topAction()
  else if(t.dataset.act==='grant')grant()
  else if(t.dataset.act==='gswitch')gSwitch()
@@ -1473,9 +1529,10 @@ async function buildPDF(){const dw=DW(),w=document.createElement('div');w.style.
  return pdf.output('blob')}
 $('#pdfBtn').onclick=async()=>{const b=$('#pdfBtn'),name=docNum()+'.pdf',key=SRC+':'+name;let where='download',ex=null;
  if(SRC==='drive'){
-  if(!CID()){setMode('lib');renderLib();toast('Add your Google Client ID first (one-time setup)','#d97706');return}
-  let ok=false;try{ok=(gConnected()&&gValid())?true:await gConnect()}catch(er){gErr(er)}
-  if(ok)where='drive';else toast('Not connected to Google Drive, so the PDF will be downloaded instead.','#d97706')}
+  if(!isOnline()){toast('You’re offline — downloading '+name+' locally.','#d97706')}
+  else if(!CID()){setMode('lib');renderLib();toast('Add your Google Client ID first (one-time setup)','#d97706');return}
+  else{let ok=false;try{ok=(gConnected()&&gValid())?true:await gConnect()}catch(er){gErr(er)}
+   if(ok)where='drive';else toast('Not connected to Google Drive, so the PDF will be downloaded instead.','#d97706')}}
  else if(canWrite()){if(await perm(true))where='local';else toast('Folder access was not granted, so the PDF will be downloaded instead.','#d97706')}
  if(where==='local'&&loadedFrom!==key){let exists=true;try{await DIR.getFileHandle(name)}catch(_){exists=false}if(exists&&!confirm(`"${name}" already exists in "${DIR.name}".\n\nReplace it with this version?`))return}
  if(where==='drive'){try{ex=await gFind(name)}catch(er){gErr(er);return}
@@ -1506,17 +1563,69 @@ const ls=(k,v)=>{try{if(v===undefined)return localStorage.getItem(k);if(v===null
 /* Google OAuth Client ID (Web application). Users never see any set-up screen; they just sign in with Google. */
 const GOOGLE_CLIENT_ID='417423939661-jacatr3l1l4d3e5fclrdj4r785ce7hq8.apps.googleusercontent.com';
 const SCOPE='https://www.googleapis.com/auth/drive.file',API='https://www.googleapis.com/drive/v3',FOLDER='Billing Studio';
-let SRC=ls('bs_src')==='drive'?'drive':'local',DIR=null,LIB=[],needPerm=false,scanning=false,gisP=null,GD={tok:'',exp:0,email:ls('bs_gemail')||'',name:ls('bs_gname')||'',folder:''};
-const CID=()=>GOOGLE_CLIENT_ID,gConnected=()=>!!ls('bs_gon'),gValid=()=>!!(GD.tok&&Date.now()<GD.exp-60000);
+const isOnline=()=>navigator.onLine!==false,isHttp=()=>/^https?:$/.test(location.protocol);
+const CID=()=>GOOGLE_CLIENT_ID,canDrive=()=>isOnline()&&isHttp()&&!!CID();
+let PREF_SRC=ls('bs_src_pref')||(isHttp()&&CID()?'drive':'local');
+let SRC=canDrive()&&PREF_SRC!=='local'?'drive':'local';
+let DIR=null,LIB=[],needPerm=false,scanning=false,scanTk=0,gisP=null,GD={tok:'',exp:0,email:ls('bs_gemail')||'',name:ls('bs_gname')||'',folder:''};
+const gConnected=()=>!!ls('bs_gon'),gValid=()=>!!(GD.tok&&Date.now()<GD.exp-60000);
 const canWrite=()=>SRC==='local'&&!!(DIR&&DIR.getFileHandle);
 const idb=(m,k,v)=>new Promise((res,rej)=>{const r=indexedDB.open('billing_studio',1);r.onupgradeneeded=()=>r.result.createObjectStore('kv');r.onerror=()=>rej(r.error);r.onsuccess=()=>{const t=r.result.transaction('kv',m==='get'?'readonly':'readwrite'),o=t.objectStore('kv'),q=m==='get'?o.get(k):m==='put'?o.put(v,k):o.delete(k);q.onsuccess=()=>res(q.result);q.onerror=()=>rej(q.error)}});
 async function perm(ask){if(!DIR)return false;if(!DIR.queryPermission)return true;const o={mode:'readwrite'};if(await DIR.queryPermission(o)==='granted')return true;return !!ask&&(await DIR.requestPermission(o))==='granted'}
 async function readPayload(file){const rx=/BSDATA:([A-Za-z0-9+\/=]+)/;
  for(const n of [262144,0]){const buf=await (n?file.slice(Math.max(0,file.size-n)):file).arrayBuffer(),m=rx.exec(new TextDecoder('latin1').decode(buf));
   if(m){try{return dec(m[1])}catch(_){return null}}if(!n||file.size<=n)break}return null}
-function dirUI(){const d=SRC==='drive';$$('#srcSeg button').forEach(b=>b.classList.toggle('on',b.dataset.src===SRC));
- $('#dirTxt').textContent=d?(gConnected()?(GD.email||'Google Drive'):'Connect Drive'):(DIR?DIR.name:'Choose folder');
- $('#dirBtn').title=d?(gConnected()?'Connected to Google Drive'+(GD.email?' as '+GD.email:'')+' · PDFs go to the “'+FOLDER+'” folder':'Sign in with Google to save PDFs to your Drive'):(DIR?'PDFs are saved to “'+DIR.name+'”. Click to change folder.':'Choose the folder where PDFs are saved');$('#dirBtn').hidden=!d&&!FSA;if(typeof acctUI==='function')acctUI()}
+const GSVG='<svg viewBox="0 0 48 48" aria-hidden="true"><path fill="#EA4335" d="M24 9.5c3.54 0 6.71 1.22 9.21 3.6l6.85-6.85C35.9 2.38 30.47 0 24 0 14.62 0 6.51 5.38 2.56 13.22l7.98 6.19C12.43 13.72 17.74 9.5 24 9.5z"/><path fill="#4285F4" d="M46.98 24.55c0-1.57-.15-3.09-.38-4.55H24v9.02h12.94c-.58 2.96-2.26 5.48-4.78 7.18l7.73 6c4.51-4.18 7.09-10.36 7.09-17.65z"/><path fill="#FBBC05" d="M10.53 28.59c-.48-1.45-.76-2.99-.76-4.59s.27-3.14.76-4.59l-7.98-6.19C.92 16.46 0 20.12 0 24c0 3.88.92 7.54 2.56 10.78l7.97-6.19z"/><path fill="#34A853" d="M24 48c6.48 0 11.93-2.13 15.89-5.81l-7.73-6c-2.15 1.45-4.92 2.3-8.16 2.3-6.26 0-11.57-4.22-13.47-9.91l-7.98 6.19C6.51 42.62 14.62 48 24 48z"/></svg>';
+const FSVG='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7a2 2 0 0 1 2-2h4l2 2h8a2 2 0 0 1 2 2v8a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2z"/></svg>';
+function dirUI(){
+ const on=isOnline(),http=isHttp(),dr=SRC==='drive',conn=gConnected(),val=gValid(),syncDirty=ls('bs_sync_dirty')==='1';
+ const dot=$('#netDot'),ico=$('#cloudIco'),lbl=$('#cloudLbl'),tag=$('#cloudTag'),btn=$('#cloudBtn'),pop=$('#cloudPop');
+ if(btn){
+  const needAction=on&&((conn&&(syncDirty||!val))||(!conn&&http));
+  dot.className='ndot'+(on?(needAction?' warn':''):' off');
+  btn.classList.toggle('warn',!on||(on&&conn&&syncDirty));
+  if(dr&&conn){
+   const ini=(GD.name||GD.email||'G')[0].toUpperCase();
+   ico.innerHTML=`<span class="cico-av">${e(ini)}</span>`;
+   lbl.textContent=(GD.email||'').split('@')[0]||GD.name||'Google Drive';
+   if(syncDirty){tag.textContent='Sync';tag.className='ctag warn';tag.hidden=false}
+   else if(!val){tag.textContent='Online';tag.className='ctag';tag.hidden=false}
+   else tag.hidden=true;
+  }else if(dr){
+   ico.innerHTML=GSVG;
+   lbl.textContent=on?(http?'Sign in with Google':'Google Drive'):'Offline';
+   if(!on){tag.textContent='Offline';tag.className='ctag off';tag.hidden=false}
+   else if(syncDirty){tag.textContent='Sync';tag.className='ctag warn';tag.hidden=false}
+   else tag.hidden=true;
+  }else{
+   ico.innerHTML=FSVG;
+   lbl.textContent=DIR?DIR.name:'Computer';
+   if(!on){tag.textContent='Offline';tag.className='ctag off';tag.hidden=false}
+   else if(syncDirty&&conn){tag.textContent='Sync';tag.className='ctag warn';tag.hidden=false}
+   else{tag.textContent=on?'Online':'Offline';tag.className='ctag'+(on?'':' off');tag.hidden=false}
+  }
+  btn.title=on?(conn?`Online · Google Drive (${GD.email||'signed in'})`:'Online · Sign in with Google recommended'):'Offline · Using Computer storage';
+ }
+ if(pop){
+  const stTitle=!on?'Offline · No internet connection':(conn?(val?'Online · Synced with Google Drive':(syncDirty?'Online · Changes waiting to sync':'Online · Reconnect to sync')): 'Online · Google account recommended');
+  const stSub=!on?'Using Computer storage. Changes stay safe here and will sync when you reconnect.':(conn?(GD.email||'Signed in')+(syncDirty?' · offline changes pending':''): (http?'Sign in so your companies, templates & PDFs sync across devices.':'Open over https:// to sign in with Google.'));
+  const stBadge=!on?['Offline','off']:((conn&&syncDirty)||(!conn&&http)?['Sync needed','warn']:[val?'Synced':'Online','']);
+  const drvSub=!on?'Unavailable while offline':(conn?(GD.email||'Connected')+(val?' · active':' · click to refresh'):'Recommended · syncs everything to Drive');
+  const locSub=DIR?('Folder: '+DIR.name+(DIR.readonly?' (read-only)':'')):(FSA?'Choose a local folder or download PDFs':'PDFs save to Downloads');
+  let acts='';
+  if(on&&http){
+   if(!conn)acts+=`<button type="button" class="btn pri" data-clact="signin">Sign in with Google</button>`;
+   else{acts+=`<button type="button" class="btn${(syncDirty||!val)?' pri':''}" data-clact="sync">${syncDirty||!val?'Sync now':'Sync now'}</button>`;acts+=`<button type="button" class="lnk" data-clact="switch">Switch</button><button type="button" class="lnk" data-clact="signout">Sign out</button>`}
+  }
+  if(!dr||!on||FSA)acts+=`<button type="button" class="btn" data-clact="folder">${DIR?'Change folder':'Choose folder'}</button>`;
+  pop.innerHTML=`<div class="cl-stat"><div class="cl-stat-l"><span class="ndot${on?(syncDirty||(!conn&&http)?' warn':''):' off'}"></span><div><b>${e(stTitle)}</b><small>${e(stSub)}</small></div></div><span class="ctag ${stBadge[1]}">${stBadge[0]}</span></div>
+   <div class="cl-cards">
+    <button type="button" class="cl-card${dr?' on':''}" data-csrc="drive"${!on||!http?' disabled':''}><span class="cl-card-ic">${GSVG}</span><span class="cl-card-m"><span class="cl-card-t"><b>Google Drive</b><span>Recommended</span></span><small>${e(drvSub)}</small></span><span class="cl-chk"></span></button>
+    <button type="button" class="cl-card${!dr?' on':''}" data-csrc="local"><span class="cl-card-ic">${FSVG}</span><span class="cl-card-m"><span class="cl-card-t"><b>This Computer</b><span>${on?'Local':'Offline mode'}</span></span><small>${e(locSub)}</small></span><span class="cl-chk"></span></button>
+   </div>
+   ${acts?`<div class="cl-acts">${acts}</div>`:''}`;
+ }
+ if(typeof acctUI==='function')acctUI()}
 async function indexOne(handle,name){const f=await handle.getFile();LIB=LIB.filter(r=>r.id!==name);LIB.push({id:name,name,handle,lm:f.lastModified,size:f.size,data:await readPayload(f)});renderLib()}
 
 /* --- Google Drive --- */
@@ -1533,10 +1642,12 @@ async function gapi(url,opt={},retry=true){const t=await gAuth(),r=await fetch(u
  if(r.status===401&&retry){GD.tok='';return gapi(url,opt,false)}
  if(!r.ok){const tx=await r.text().catch(()=>''),er=new Error('drive '+r.status+' '+tx.slice(0,300));er.status=r.status;throw er}return r}
 const gq=v=>String(v).replace(/\\/g,'\\\\').replace(/'/g,"\\'");
-async function gFolder(){if(GD.folder)return GD.folder;
- const q=encodeURIComponent(`mimeType='application/vnd.google-apps.folder' and name='${FOLDER}' and trashed=false`),j=await(await gapi(`${API}/files?q=${q}&fields=files(id)&pageSize=5`)).json();
- if(j.files&&j.files.length)return GD.folder=j.files[0].id;
- const c=await(await gapi(`${API}/files?fields=id`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FOLDER,mimeType:'application/vnd.google-apps.folder'})})).json();return GD.folder=c.id}
+let gFolderP=null;
+async function gFolder(){if(GD.folder)return GD.folder;if(gFolderP)return gFolderP;
+ gFolderP=(async()=>{try{const q=encodeURIComponent(`mimeType='application/vnd.google-apps.folder' and name='${FOLDER}' and trashed=false`),j=await(await gapi(`${API}/files?q=${q}&fields=files(id)&orderBy=createdTime asc&pageSize=5`)).json();
+  if(j.files&&j.files.length)return GD.folder=j.files[0].id;
+  const c=await(await gapi(`${API}/files?fields=id`,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({name:FOLDER,mimeType:'application/vnd.google-apps.folder'})})).json();return GD.folder=c.id}finally{gFolderP=null}})();
+ return gFolderP}
 async function gList(){const f=await gFolder();let tk='',out=[];
  do{const q=encodeURIComponent(`'${f}' in parents and trashed=false and mimeType='application/pdf'`),j=await(await gapi(`${API}/files?q=${q}&fields=nextPageToken,files(id,name,modifiedTime,size,webViewLink,appProperties)&pageSize=1000${tk?'&pageToken='+tk:''}`)).json();out.push(...(j.files||[]));tk=j.nextPageToken}while(tk);return out}
 async function gFind(name){const f=await gFolder(),q=encodeURIComponent(`'${f}' in parents and name='${gq(name)}' and trashed=false and mimeType='application/pdf'`),j=await(await gapi(`${API}/files?q=${q}&fields=files(id,name)&pageSize=1`)).json();return(j.files&&j.files[0])||null}
@@ -1559,21 +1670,30 @@ function gErr(er){console.error(er);const m=(er&&er.message)||'';let t='Google D
  else if(/^drive 401/.test(m))t='Google sign-in expired. Reconnect and try again.';
  else if(/^drive 4/.test(m))t='Google Drive rejected the request ('+m.slice(6,9)+').';
  toast(t,'#dc2626')}
-async function gConnect(){
+async function gConnect(opts){
  if(!/^https?:$/.test(location.protocol)){toast('Google sign-in only works when this page is hosted at an https:// address (or http://localhost).','#dc2626');return false}
  if(!CID()){setMode('lib');renderLib();toast('Add your Google Client ID first (one-time setup)','#d97706');return false}
- try{await gAuth(!gConnected());ls('bs_gon','1');
+ try{await gAuth(!gConnected());ls('bs_gon','1');ls('bs_pdrive','1');
   try{const a=await(await gapi(API+'/about?fields=user')).json();GD.email=(a.user&&a.user.emailAddress)||'';GD.name=(a.user&&a.user.displayName)||'';ls('bs_gemail',GD.email);ls('bs_gname',GD.name)}catch(_){}
-  needPerm=false;dirUI();return true}
+  needPerm=false;dirUI();
+  if(!(opts&&opts.noSync)&&typeof gSyncAll==='function'){try{await gSyncAll({silent:true,closeOb:true})}catch(se){console.error(se)}}
+  if(typeof obGoogleUI==='function')obGoogleUI();
+  if(typeof refreshSyncMenu==='function')refreshSyncMenu();
+  return true}
  catch(er){gErr(er);return false}}
 async function gScan(interactive){
- if(!CID()||!gConnected()){renderLib();return}
+ const tk=++scanTk;
+ if(!CID()||!gConnected()||!isOnline()){scanning=false;renderLib();return}
  try{if(!gValid()){if(!interactive){needPerm=true;renderLib();return}await gAuth()}
-  needPerm=false;scanning=true;renderLib();LIB=(await gList()).map(gRec)}
- catch(er){if(/^drive/.test(er.message||''))gErr(er);else{needPerm=true;if(interactive&&er.message!=='popup_closed')gErr(er)}}
- scanning=false;renderLib()}
+  if(tk!==scanTk||SRC!=='drive')return;
+  needPerm=false;scanning=true;renderLib();
+  const rows=(await gList()).map(gRec);
+  if(tk!==scanTk||SRC!=='drive')return;
+  LIB=rows}
+ catch(er){if(tk!==scanTk)return;if(/^drive/.test(er.message||''))gErr(er);else{needPerm=true;if(interactive&&er.message!=='popup_closed')gErr(er)}}
+ finally{if(tk===scanTk){scanning=false;renderLib()}}}
 function gOff(){try{if(GD.tok&&window.google?.accounts?.oauth2)google.accounts.oauth2.revoke(GD.tok,()=>{})}catch(_){}
- GD={tok:'',exp:0,email:'',name:'',folder:''};ls('bs_gon',null);ls('bs_gemail',null);ls('bs_gname',null);LIB=[];needPerm=false;scanning=false;dirUI();renderLib();toast('Signed out of Google Drive')}
+ GD={tok:'',exp:0,email:'',name:'',folder:''};gFolderP=null;ls('bs_gon',null);ls('bs_gemail',null);ls('bs_gname',null);LIB=[];needPerm=false;scanning=false;dirUI();renderLib();if(typeof obGoogleUI==='function')obGoogleUI();if(typeof refreshSyncMenu==='function')refreshSyncMenu();toast('Signed out of Google Drive')}
 function gSwitch(){gOff();topAction()}
 function acctUI(){const on=gConnected()&&!!CID(),dr=SRC==='drive';
  $('#gOutMenu').hidden=!on;$('#gOutMail').textContent=GD.email||'';
@@ -1620,15 +1740,20 @@ $('#upIn').onchange=async ev=>{const fs=[...ev.target.files];ev.target.value='';
 /* --- computer folder --- */
 async function scan(interactive){
  if(SRC==='drive')return gScan(interactive);
- if(!DIR)return;
- try{if(!(await perm(false))){needPerm=true;renderLib();return}needPerm=false;scanning=true;renderLib();
+ const tk=++scanTk;
+ if(!DIR){scanning=false;renderLib();return}
+ try{if(!(await perm(false))){needPerm=true;renderLib();return}
+  if(tk!==scanTk||SRC!=='local')return;
+  needPerm=false;scanning=true;renderLib();
   const items=[];if(DIR.entries){for await(const [n,h] of DIR.entries())if(h.kind==='file'&&/\.pdf$/i.test(n))items.push({name:n,handle:h})}else items.push(...DIR._files);
-  const cache=new Map(LIB.map(r=>[r.id,r]));LIB=[];
-  for(let i=0;i<items.length;i+=8)await Promise.all(items.slice(i,i+8).map(async it=>{try{const f=it.file||await it.handle.getFile(),c=cache.get(it.name);
-   if(c&&c.lm===f.lastModified&&c.size===f.size){LIB.push(c);return}
-   LIB.push({id:it.name,name:it.name,handle:it.handle,file:it.file,lm:f.lastModified,size:f.size,data:await readPayload(f)})}catch(_){}}));
+  const cache=new Map(LIB.map(r=>[r.id,r]));const next=[];
+  for(let i=0;i<items.length;i+=8){if(tk!==scanTk||SRC!=='local')return;await Promise.all(items.slice(i,i+8).map(async it=>{try{const f=it.file||await it.handle.getFile(),c=cache.get(it.name);
+   if(c&&c.lm===f.lastModified&&c.size===f.size){next.push(c);return}
+   next.push({id:it.name,name:it.name,handle:it.handle,file:it.file,lm:f.lastModified,size:f.size,data:await readPayload(f)})}catch(_){}}))}
+  if(tk!==scanTk||SRC!=='local')return;
+  LIB=next;
  }catch(err){console.error(err);DIR=null;LIB=[];try{await idb('del','dir')}catch(_){}dirUI();toast('Could not read that folder. Please choose it again.','#dc2626')}
- scanning=false;renderLib()}
+ finally{if(tk===scanTk){scanning=false;renderLib()}}}
 async function chooseDir(){
  if(FSA){try{const h=await showDirectoryPicker({id:'billing-studio',mode:'readwrite'});DIR=h;LIB=[];needPerm=false;try{await idb('put','dir',h)}catch(_){}dirUI();await scan();toast('Folder set: '+h.name)}catch(err){if(err.name!=='AbortError'){console.error(err);toast('Could not open that folder','#dc2626')}}}
  else $('#dirIn').click()}
@@ -1636,9 +1761,55 @@ async function topAction(){if(SRC==='local')return chooseDir();if(await gConnect
 async function grant(){if(SRC==='drive'){if(await gConnect())scan(true);return}if(await perm(true))scan();else toast('Permission was not granted','#dc2626')}
 $('#dirIn').onchange=async ev=>{const fl=[...ev.target.files].filter(f=>/\.pdf$/i.test(f.name)&&(f.webkitRelativePath||'').split('/').length===2);const nm=((ev.target.files[0]||{}).webkitRelativePath||'').split('/')[0]||'Folder';
  DIR={name:nm,readonly:true,_files:fl.map(f=>({name:f.name,file:f}))};LIB=[];needPerm=false;ev.target.value='';dirUI();await scan()};
-$('#dirBtn').onclick=$('#dirBtn2').onclick=topAction;$('#rescanBtn').onclick=()=>scan(true);
-function setSrc(v){if(v===SRC)return;SRC=v;ls('bs_src',v);LIB=[];needPerm=false;if(v==='drive')loadGIS().catch(()=>{});dirUI();renderLib();
- if(document.body.classList.contains('lib')&&(v==='drive'?gConnected():DIR))scan(true)}
+$('#dirBtn2').onclick=topAction;$('#rescanBtn').onclick=()=>scan(true);
+function setSrc(v,opts){
+ if(v==='drive'&&!isOnline()){toast('You’re currently offline — using Computer storage until back online.','#d97706');return}
+ if(v==='drive'&&!isHttp()){toast('Google Drive requires opening this app from its https:// link.','#d97706');return}
+ if(opts&&opts.manual){PREF_SRC=v;ls('bs_src_pref',v)}
+ if(v===SRC){dirUI();return}
+ scanTk++;scanning=false;SRC=v;LIB=[];needPerm=false;
+ if(v==='drive')loadGIS().catch(()=>{});
+ dirUI();renderLib();
+ if(v==='drive'&&isOnline()){if(gConnected())scan(document.body.classList.contains('lib'))}
+ else if(DIR)scan(false)}
+(()=>{const cm=$('#cloudMenu'),cb=$('#cloudBtn'),cp=$('#cloudPop');
+ if(!cm||!cb||!cp)return;
+ const close=()=>{cm.classList.remove('open');cb.setAttribute('aria-expanded','false')};
+ cb.onclick=ev=>{ev.stopPropagation();dirUI();cb.setAttribute('aria-expanded',cm.classList.toggle('open'))};
+ cp.addEventListener('click',async ev=>{
+  const c=ev.target.closest('[data-csrc]');
+  if(c){if(!c.disabled){setSrc(c.dataset.csrc,{manual:true});if(c.dataset.csrc==='drive'&&!gConnected())gConnect()}return}
+  const a=ev.target.closest('[data-clact]');if(!a)return;
+  const act=a.dataset.clact;
+  if(act==='signin'){close();await gConnect();if(document.body.classList.contains('lib')&&SRC==='drive')scan(true)}
+  else if(act==='sync'){close();if(await gConnect({noSync:true})){await gSyncAll({silent:false,forcePush:true,closeOb:true});if(document.body.classList.contains('lib')&&SRC==='drive')scan(true)}}
+  else if(act==='switch'){close();gSwitch()}
+  else if(act==='signout'){close();gOff()}
+  else if(act==='folder'){close();setSrc('local',{manual:true});chooseDir()}
+ });
+ document.addEventListener('click',ev=>{if(!cm.contains(ev.target))close()});
+ addEventListener('keydown',ev=>{if(ev.key==='Escape')close()});
+})();
+addEventListener('offline',()=>{
+ scanTk++;scanning=false;
+ if(SRC==='drive'){SRC='local';LIB=[];needPerm=false}
+ dirUI();renderLib();
+ toast('You’re offline — switched to Computer storage. Changes stay saved here and will sync once back online.','#b45309');
+});
+addEventListener('online',async()=>{
+ if(PREF_SRC!=='local'&&canDrive())SRC='drive';
+ dirUI();renderLib();
+ const dirtySync=ls('bs_sync_dirty')==='1';
+ if(gConnected()&&gValid()){
+  if(dirtySync){try{await gSyncAll({silent:true});dirUI();toast('Back online · Synced companies, templates & data with Google Drive')}catch(_){}}
+  else toast('Back online · Connected to Google Drive');
+  if(document.body.classList.contains('lib')&&SRC==='drive')scan(true);
+ }else if(gConnected()||dirtySync){
+  toast('Back online — sync your offline changes with Google Drive','#0f172a',async()=>{if(await gConnect()){if(document.body.classList.contains('lib')&&SRC==='drive')scan(true)}},'Sync now');
+ }else if(isHttp()){
+  toast('Back online — sign in with Google to sync across devices','#0f172a',()=>gConnect(),'Sign in');
+ }
+});
 function setMode(m){document.body.classList.toggle('lib',m==='lib');$$('#viewSeg button').forEach(b=>b.classList.toggle('on',b.dataset.mode===m));
  if(m==='lib'){renderLib();if(SRC==='drive'?gConnected():DIR)scan(true)}else setTimeout(fit,0)}
 function openRec(data,name){if(dirty&&!confirm('Replace the document currently in the editor?\nUnsaved changes will be lost.'))return false;
@@ -1668,12 +1839,13 @@ function renderLib(){
  $('#rescanBtn').hidden=!(dr?conn&&!needPerm:DIR&&!needPerm);$('#upBtn').hidden=!(dr&&conn&&!needPerm);$('#dlAllBtn').hidden=!(dr&&conn&&!needPerm&&LIB.length);$('#gOffBtn').hidden=!conn;
  let msg='';
  if(dr){
-  if(!gConnected())msg=signInCard();
+  if(!isOnline())msg='<h3>You’re offline</h3><p>Google Drive needs an internet connection. Use Computer storage while offline, and sync once you reconnect.</p><button class="btn pri" data-act="uselocal">Use Computer folder</button>';
+  else if(!gConnected())msg=signInCard();
   else if(needPerm)msg='<h3>Welcome back</h3><p>For your security Google sign-ins expire after about an hour. Continue as <b>'+e(GD.email||'your account')+'</b>.</p><button class="btn pri" data-act="grant">Continue</button><button class="lnk" data-act="gswitch">Use a different account</button>';
   else if(scanning&&!LIB.length)msg='<h3>Reading your Drive…</h3>';
   else if(!LIB.length)msg='<h3>No PDFs in your Drive folder yet</h3><p>Save an invoice or quotation with “Save PDF”, or use “Upload PDFs to Drive” to bring in ones you already have.</p>'}
  else{
-  if(!DIR)msg=`<h3>Keep every invoice &amp; quotation in one folder</h3><p>Pick a folder and each PDF you save goes straight into it. Everything in that folder shows up here, so you can search, filter and re-open any document.</p>${FSA?'':'<p class="warn">This browser can’t save into a folder directly. Use Chrome or Edge for that. You can still pick a folder to browse the PDFs in it.</p>'}<button class="btn pri" data-act="choose">Choose folder</button><p>Prefer the cloud? Switch to <b>Google Drive</b> ${isMob()?'from the <b>⋯ More</b> menu':'at the top'}.</p>`;
+  if(!DIR)msg=`<h3>Keep every invoice &amp; quotation in one folder</h3><p>Pick a folder and each PDF you save goes straight into it. Everything in that folder shows up here, so you can search, filter and re-open any document.</p>${FSA?'':'<p class="warn">This browser can’t save into a folder directly. Use Chrome or Edge for that. You can still pick a folder to browse the PDFs in it.</p>'}<button class="btn pri" data-act="choose">Choose folder</button><p>Prefer the cloud? Switch to <b>Google Drive</b> from the Connection &amp; Storage menu at the top.</p>`;
   else if(needPerm)msg=`<h3>Allow access to “${e(DIR.name)}”</h3><p>Your browser needs your permission again before it can read and save to this folder.</p><button class="btn pri" data-act="grant">Allow access</button>`;
   else if(scanning&&!LIB.length)msg='<h3>Reading PDFs…</h3>';
   else if(!LIB.length)msg='<h3>No PDFs in this folder yet</h3><p>Save an invoice or quotation with “Save PDF” and it will appear here.</p>'}
@@ -1820,13 +1992,17 @@ function renderCoUI(){const full=COS.length>=MAXCO;
  $('#coList').innerHTML=COS.map(c=>`<div class="bizrow corow${c.id===ACT?' act':''}"><span class="bz-av" style="${coBg(c)}">${coAv(c)}</span><div><b>${e(c.name)}</b><small>${coSub(c)}</small></div>${c.id===ACT?'<span class="pl paid">Active</span>':`<button class="btn" data-use="${c.id}">Use</button>`}<button class="btn" data-ed="${c.id}">Edit</button>${COS.length>1?`<button class="btn del" data-del="${c.id}" aria-label="Delete ${e(c.name)}" title="Delete"><svg viewBox="0 0 24 24"><path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v5M14 11v5"/></svg></button>`:''}</div>`).join('')}
 const openCoM=()=>{renderCoUI();$('#coMdl').classList.add('show')},closeCoM=()=>$('#coMdl').classList.remove('show');
 const STUDIO_FILE='billing-studio-studio.json';
-const studioBundle=()=>({v:1,tpls:TPLS,addons:ADDON_CAT,clients:CLIENTS});
+const getLog=()=>{try{return JSON.parse(localStorage.getItem('rad_log')||'[]')||[]}catch(_){return[]}};
+const saveLog=a=>{try{localStorage.setItem('rad_log',JSON.stringify(a||[]))}catch(_){}};
+const studioBundle=()=>({v:2,updatedAt:Date.now(),tpls:TPLS,addons:ADDON_CAT,clients:CLIENTS,log:getLog()});
 function applyStudioBundle(j){if(!j||typeof j!=='object')return false;let hit=false;
  if(Array.isArray(j.tpls)&&j.tpls.length){TPLS=j.tpls.map(normTpl);saveTpls();renderQuickTpls();hit=true}
  if(Array.isArray(j.addons)&&j.addons.length){ADDON_CAT=j.addons.map(normAddon);saveAddons();renderQuickAddons();hit=true}
  if(Array.isArray(j.clients)){CLIENTS=j.clients.map(normCli).filter(c=>c.name);saveClis();renderCliPick();hit=true}
+ if(Array.isArray(j.log)&&j.log.length){const loc=getLog(),byDoc=new Map(loc.map(r=>[r[1],r]));j.log.forEach(r=>{if(r&&r[1]&&!byDoc.has(r[1]))byDoc.set(r[1],r)});saveLog([...byDoc.values()]);hit=true}
  return hit}
-function driveSync(){try{if(ls('bs_pdrive')==='1'&&gValid()){gSaveProfile(bundle()).catch(()=>{});gSaveJson(STUDIO_FILE,studioBundle()).catch(()=>{})}}catch(_){}}
+let G_SYNC_LOCK=false;
+function driveSync(){try{ls('bs_sync_dirty','1');dirUI();if((ls('bs_pdrive')==='1'||gConnected())&&isOnline()&&gValid()){ls('bs_pdrive','1');Promise.all([gSaveProfile(bundle()),gSaveJson(STUDIO_FILE,studioBundle())]).then(()=>{ls('bs_sync_dirty',null);dirUI()}).catch(()=>{})}}catch(_){}}
 function switchCo(id){const c=COS.find(x=>x.id===id);if(!c)return;if(id===ACT){closeCoM();return}
  syncActive();ACT=id;PROFILE=c;persistCos();applyProfile(c);renderCoUI();closeCoM();driveSync();toast('Switched to '+c.name)}
 function delCo(id){const c=COS.find(x=>x.id===id);if(!c||COS.length<2)return;
@@ -1839,17 +2015,62 @@ function renderBizRow(){const n=(S.ag.name||'').trim(),av=$('#bzAv');if(!av)retu
  if(S.logo&&!S.logoOpaque)av.style.background='var(--m)';else av.style.background=S.logo?'#fff':'';
  $('#bzName').textContent=n||'Not set up yet';$('#bzSub').textContent=PROFILE?[S.ag.email,S.ag.phone].filter(Boolean).join(' · ')||'Business profile saved':'Add your business details'}
 /* Google Drive copy of profile & studio data */
-async function gFindJson(nm){const fo=await gFolder(),q=encodeURIComponent(`'${fo}' in parents and name='${nm}' and trashed=false`),j=await(await gapi(`${API}/files?q=${q}&fields=files(id,name)&pageSize=1`)).json();return(j.files&&j.files[0])||null}
-async function gSaveJson(nm,obj){const f=await gFindJson(nm),meta={name:nm,mimeType:'application/json'};if(!f)meta.parents=[await gFolder()];
- const bd='bs'+Math.random().toString(36).slice(2),body=new Blob([`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(obj)}\r\n--${bd}--`]);
- await gapi(`https://www.googleapis.com/upload/drive/v3/files${f?'/'+f.id:''}?uploadType=multipart&fields=id`,{method:f?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body})}
+const G_Q={};
+async function gFindJson(nm){const fo=await gFolder(),q1=encodeURIComponent(`'${fo}' in parents and name='${gq(nm)}' and trashed=false`),j1=await(await gapi(`${API}/files?q=${q1}&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=1`)).json();
+ if(j1.files&&j1.files[0])return j1.files[0];
+ const q2=encodeURIComponent(`name='${gq(nm)}' and trashed=false`),j2=await(await gapi(`${API}/files?q=${q2}&fields=files(id,name,modifiedTime)&orderBy=modifiedTime desc&pageSize=1`)).json();
+ return(j2.files&&j2.files[0])||null}
+function gSaveJson(nm,obj){const prev=G_Q[nm]||Promise.resolve();
+ const run=prev.catch(()=>{}).then(async()=>{const f=await gFindJson(nm),meta={name:nm,mimeType:'application/json'};if(!f)meta.parents=[await gFolder()];
+  const bd='bs'+Math.random().toString(36).slice(2),body=new Blob([`--${bd}\r\nContent-Type: application/json; charset=UTF-8\r\n\r\n${JSON.stringify(meta)}\r\n--${bd}\r\nContent-Type: application/json\r\n\r\n${JSON.stringify(obj)}\r\n--${bd}--`]);
+  await gapi(`https://www.googleapis.com/upload/drive/v3/files${f?'/'+f.id:''}?uploadType=multipart&fields=id`,{method:f?'PATCH':'POST',headers:{'Content-Type':'multipart/related; boundary='+bd},body})});
+ G_Q[nm]=run;return run}
 const gFindProfile=()=>gFindJson(PROFILE_FILE),gSaveProfile=P=>gSaveJson(PROFILE_FILE,P);
+function mergeByKey(loc,rem,keyFn){const out=[...loc],seen=new Set(loc.map(keyFn));rem.forEach(x=>{const k=keyFn(x);if(k&&!seen.has(k)){seen.add(k);out.push(x)}});return out}
+async function gSyncAll(opts){
+ if(G_SYNC_LOCK)return 0;G_SYNC_LOCK=true;opts=opts||{};
+ try{
+  const hadDirty=ls('bs_sync_dirty')==='1';
+  let restored=0,pushProf=!!opts.forcePush,pushStud=!!opts.forcePush;
+  const [fp,fs]=await Promise.all([gFindProfile(),gFindJson(STUDIO_FILE)]);
+  let dp=null,ds=null;
+  if(fp)try{dp=await(await gapi(`${API}/files/${fp.id}?alt=media`)).json()}catch(_){}
+  if(fs)try{ds=await(await gapi(`${API}/files/${fs.id}?alt=media`)).json()}catch(_){}
+  const dCos=dp?(Array.isArray(dp.list)?dp.list:(dp&&dp.name?[dp]:[])).map(c=>({...normP(c),id:c.id||uid()})).filter(c=>String(c.name||'').trim()):[];
+  if(dCos.length){
+   if(!COS.length){COS=dCos.slice(0,MAXCO);ACT=COS.some(c=>c.id===dp.active)?dp.active:COS[0].id;PROFILE=COS.find(c=>c.id===ACT)||null;persistCos();applyProfile(PROFILE);renderCoUI();restored+=COS.length}
+   else{const m=mergeByKey(COS,dCos,c=>c.id+'|'+c.name.trim().toLowerCase());const byNm=[];const seenNm=new Set();
+    m.forEach(c=>{const k=c.name.trim().toLowerCase();if(!seenNm.has(k)){seenNm.add(k);byNm.push(c)}});
+    const next=byNm.slice(0,MAXCO);
+    if(next.length!==dCos.length||hadDirty)pushProf=true;
+    if(next.length!==COS.length){COS=next;if(!COS.some(c=>c.id===ACT))ACT=COS[0]?.id||'';PROFILE=COS.find(c=>c.id===ACT)||null;persistCos();renderCoUI();renderBizRow();restored++}
+   }
+  }else if(COS.length){pushProf=true}
+  if(ds&&typeof ds==='object'){
+   const defTpl=JSON.stringify(TPLS.map(t=>t.id))===JSON.stringify(STARTER_TPLS.map(t=>t.id))&&!hadDirty;
+   if(Array.isArray(ds.tpls)&&ds.tpls.length){const rT=ds.tpls.map(normTpl);TPLS=defTpl?rT:mergeByKey(TPLS,rT,t=>t.id);saveTpls();renderQuickTpls();restored++;if(!defTpl&&TPLS.length!==rT.length)pushStud=true}
+   else if(TPLS.length)pushStud=true;
+   const defAd=JSON.stringify(ADDON_CAT.map(a=>a.d))===JSON.stringify(STARTER_ADDONS.map(a=>a.d))&&!hadDirty;
+   if(Array.isArray(ds.addons)&&ds.addons.length){const rA=ds.addons.map(normAddon).filter(x=>x.d);ADDON_CAT=defAd?rA:mergeByKey(ADDON_CAT,rA,a=>a.d.toLowerCase());saveAddons();renderQuickAddons();restored++;if(!defAd&&ADDON_CAT.length!==rA.length)pushStud=true}
+   else if(ADDON_CAT.length)pushStud=true;
+   if(Array.isArray(ds.clients)&&ds.clients.length){const rC=ds.clients.map(normCli).filter(c=>c.name);const prev=CLIENTS.length;CLIENTS=mergeByKey(CLIENTS,rC,c=>c.name.toLowerCase());saveClis();renderCliPick();if(CLIENTS.length!==prev)restored++;if(CLIENTS.length!==rC.length)pushStud=true}
+   else if(CLIENTS.length)pushStud=true;
+   if(Array.isArray(ds.log)&&ds.log.length){const loc=getLog(),byDoc=new Map(loc.map(r=>[r[1],r]));ds.log.forEach(r=>{if(r&&r[1]&&!byDoc.has(r[1]))byDoc.set(r[1],r)});saveLog([...byDoc.values()]);restored++}
+  }else if(TPLS.length||ADDON_CAT.length||CLIENTS.length){pushStud=true}
+  if(pushProf&&COS.length)await gSaveProfile({...bundle(),updatedAt:Date.now()});
+  if(pushStud)await gSaveJson(STUDIO_FILE,studioBundle());
+  ls('bs_pdrive','1');ls('bs_sync_dirty',null);
+  if(opts.closeOb&&PROFILE&&OB.m.classList.contains('show'))closeOb(false);
+  if(!opts.silent&&!restored&&!pushProf&&!pushStud)toast('Studio data is up to date with Google Drive');
+  return restored||(pushProf||pushStud?1:0)
+ }finally{G_SYNC_LOCK=false}
+}
 async function gRestoreAll(silent){
  let restored=0;
  const fp=await gFindProfile();
  if(fp){const j=await(await gapi(`${API}/files/${fp.id}?alt=media`)).json();
   const L=Array.isArray(j.list)?j.list:(j&&j.name?[j]:[]),R=L.slice(0,MAXCO).map(c=>({...normP(c),id:c.id||uid()})).filter(c=>c.name.trim());
-  if(R.length){COS=R;ACT=R.some(c=>c.id===j.active)?j.active:R[0].id;PROFILE=COS.find(c=>c.id===ACT);persistCos();ls('bs_pdrive','1');applyProfile(PROFILE);renderCoUI();restored+=R.length}}
+  if(R.length){COS=R;ACT=R.some(c=>c.id===j.active)?j.active:R[0].id;PROFILE=COS.find(c=>c.id===ACT);persistCos();ls('bs_pdrive','1');ls('bs_sync_dirty',null);applyProfile(PROFILE);renderCoUI();restored+=R.length}}
  const fs=await gFindJson(STUDIO_FILE);
  if(fs){const sj=await(await gapi(`${API}/files/${fs.id}?alt=media`)).json();if(applyStudioBundle(sj))restored++}
  if(!silent&&!restored)toast('No saved studio data found in Google Drive yet.','#d97706');
@@ -1920,23 +2141,23 @@ async function obFinish(){if(OB.busy)return;if(!obValid1()){OB.step=1;obRender()
   let msg=i>=0?'Company saved':OB.mode==='new'?'Company added. Now using '+P.name:'Business profile saved in this browser';
   if(!persistCos())msg='Could not save in this browser (storage is full or blocked). Try a smaller logo.';
   const okLocal=!/Could not save/.test(msg);
-  if(OB.store==='drive'){try{if(!gValid()&&!(await gConnect()))throw 0;await gSaveProfile(bundle());await gSaveJson(STUDIO_FILE,studioBundle());ls('bs_pdrive','1');if(okLocal)msg+=' · backed up to Google Drive'}
-   catch(er){if(er)console.error(er);ls('bs_pdrive',null);if(okLocal)msg+=' · Google Drive backup failed'}}
-  else ls('bs_pdrive',null);
+  if(OB.store==='drive'||gConnected()){try{if(!gValid()&&!(await gConnect({noSync:true})))throw 0;await Promise.all([gSaveProfile({...bundle(),updatedAt:Date.now()}),gSaveJson(STUDIO_FILE,studioBundle())]);ls('bs_pdrive','1');ls('bs_sync_dirty',null);if(okLocal)msg+=' · saved to Google Drive'}
+   catch(er){if(er)console.error(er);ls('bs_sync_dirty','1');if(okLocal)msg+=' · Google Drive backup failed'}}
+  else ls('bs_sync_dirty','1');
   if(i<0||P.id===ACT)applyProfile(PROFILE);
-  closeOb(false);renderCoUI();OB.busy=false;nb.disabled=sv.disabled=false;nb.textContent=was;toast(msg,okLocal?(/backup failed/.test(msg)?'#d97706':undefined):'#dc2626')}
+  closeOb(false);renderCoUI();if(typeof refreshSyncMenu==='function')refreshSyncMenu();OB.busy=false;nb.disabled=sv.disabled=false;nb.textContent=was;toast(msg,okLocal?(/backup failed/.test(msg)?'#d97706':undefined):'#dc2626')}
  async function obRestore(){if(OB.busy)return;const b=ob('obRestore');b.disabled=true;
-  try{if(!(await gConnect()))return;const n=await gRestoreAll(false);
+  try{if(!(await gConnect({noSync:true})))return;const n=await gRestoreAll(false);
    if(!n){obErr('No saved business profile was found in that Google account.');return}
    closeOb(false);toast('Restored studio data from Google Drive')}
   catch(er){gErr(er)}finally{b.disabled=false}}
  async function obGoogleSignIn(){if(OB.busy)return;const btn=ob('obGSign');btn.disabled=true;btn.textContent='Connecting…';
-  try{if(!(await gConnect()))return;
+  try{if(!(await gConnect({noSync:true})))return;
    OB.store='drive';ls('bs_pdrive','1');setSrc('drive');
    OB.m.querySelectorAll('[name=obstore]').forEach(r=>r.checked=r.value==='drive');
-   const n=await gRestoreAll(true);
-   if(n&&PROFILE){closeOb(false);toast('Signed in & restored your studio data from Google Drive')}
-   else{obGoogleUI();toast('Signed in to Google Drive! Complete your details to save.')}}
+   const n=await gSyncAll({silent:true,closeOb:true});
+   if(PROFILE){closeOb(false);toast('Signed in & restored your companies, templates & Drive data')}
+   else{obGoogleUI();toast(n?'Restored templates from Drive! Enter your business details to save.':'Signed in to Google Drive! Complete your details to save.')}}
   catch(er){gErr(er)}finally{btn.disabled=false;obGoogleUI()}}
  /* wiring */
 {const F={obN:'name',obT:'tag',obE:'email',obP:'phone',obA:'addr'},BK={obBn:'name',obBa:'acc',obBh:'holder'};
@@ -2147,7 +2368,7 @@ document.addEventListener('click',ev=>{
  else if(t.id==='tplResetBtn'){if(confirm('Restore the built-in wedding & event starter presets? Your custom templates are kept.')){const ids=new Set(TPLS.map(x=>x.id));STARTER_TPLS.forEach(s=>{if(!ids.has(s.id))TPLS.push(normTpl(s))});saveTpls();renderQuickTpls();renderTplMdl();driveSync();toast('Starter presets restored')}}
  else if(t.id==='tplExpBtn'){const b=new Blob([JSON.stringify(TPLS,null,2)],{type:'application/json'});dl(b,'billing-studio-templates.json');toast('Exported '+TPLS.length+' templates')}
  else if(t.id==='tplImpBtn'){$('#tplImpIn').click()}
- else if(t.id==='acAddBtn'){ADDON_CAT.push(normAddon({d:'New add-on',a:10000}));saveAddons();renderQuickAddons();renderTplMdl()}
+ else if(t.id==='acAddBtn'){ADDON_CAT.push(normAddon({d:'New add-on',a:10000}));saveAddons();renderQuickAddons();renderTplMdl();driveSync()}
  else if(t.dataset.acrm!==undefined){ADDON_CAT.splice(+t.dataset.acrm,1);saveAddons();renderQuickAddons();renderTplMdl();driveSync()}
  else if(t.id==='acResetBtn'){const ids=new Set(ADDON_CAT.map(x=>x.d.toLowerCase()));STARTER_ADDONS.forEach(s=>{if(!ids.has(s.d.toLowerCase()))ADDON_CAT.push(normAddon(s))});saveAddons();renderQuickAddons();renderTplMdl();driveSync();toast('Default add-ons restored')}
  else if(t.id==='acDoneBtn'){ADDON_CAT=ADDON_CAT.filter(x=>x.d.trim());saveAddons();renderQuickAddons();driveSync();closeTplMdl()}
@@ -2158,9 +2379,10 @@ document.addEventListener('click',ev=>{
  else if(t.dataset.tadd&&TPL_EDIT){if(t.dataset.tadd==='addons')TPL_EDIT.addons.push({d:'',a:''});else if(t.dataset.tadd==='items')TPL_EDIT.items.push({d:'',q:'1',p:''});else if(t.dataset.tadd==='days')TPL_EDIT.days.push('');renderTplMdl()}
  else if(t.dataset.trm&&TPL_EDIT){TPL_EDIT[t.dataset.trm].splice(+t.dataset.i,1);renderTplMdl()}
 });
+let acSyncT;
 $('#tplMdl').addEventListener('input',ev=>{const t=ev.target;
  if(t.id==='tplSearch'){TPL_Q=t.value;const pos=t.selectionStart;renderTplMdl();const el=$('#tplSearch');if(el){el.focus();el.setSelectionRange(pos,pos)}return}
- if(t.dataset.ac!==undefined){ADDON_CAT[+t.dataset.ac][t.dataset.f]=t.value;saveAddons();renderQuickAddons();return}
+ if(t.dataset.ac!==undefined){ADDON_CAT[+t.dataset.ac][t.dataset.f]=t.value;saveAddons();renderQuickAddons();clearTimeout(acSyncT);acSyncT=setTimeout(driveSync,900);return}
  if(!TPL_EDIT)return;
  if(t.id==='teName')TPL_EDIT.name=t.value;
  else if(t.id==='teCat')TPL_EDIT.cat=t.value;
@@ -2292,13 +2514,13 @@ function refreshSyncMenu(){const on=gConnected()&&gValid();
  sub.textContent=on?(GD.email||'Connected · click to back up now'):'Save companies, templates & clients to Drive'}
 $('#moreBtn').addEventListener('click',refreshSyncMenu);
 $('#gdSyncBtn').onclick=async()=>{
- try{if(!(await gConnect()))return;ls('bs_pdrive','1');
-  await gSaveProfile(bundle());await gSaveJson(STUDIO_FILE,studioBundle());
-  refreshSyncMenu();toast('Synced companies, templates & clients to Google Drive')}
+ try{if(!(await gConnect({noSync:true})))return;ls('bs_pdrive','1');
+  await gSyncAll({silent:false,forcePush:true,closeOb:true});
+  refreshSyncMenu();toast('Synced companies, packages, templates & clients to Google Drive')}
  catch(er){gErr(er)}};
 $('#gdRestBtn').onclick=async()=>{
- try{if(!(await gConnect()))return;const n=await gRestoreAll(false);
-  if(n){refreshSyncMenu();toast('Restored studio data from Google Drive')}}
+ try{if(!(await gConnect({noSync:true})))return;const n=await gRestoreAll(false);
+  if(n){refreshSyncMenu();toast('Restored companies, packages & templates from Google Drive')}}
  catch(er){gErr(er)}};
 $('#bkExpBtn').onclick=()=>{
  const data={v:1,exportedAt:new Date().toISOString(),companies:bundle(),studio:studioBundle()};
@@ -2321,6 +2543,7 @@ addEventListener('keydown',ev=>{
 
 function initProfile(){try{renderCoUI()}catch(_){}if(PROFILE){if(!(S.ag.name||'').trim())applyProfile(PROFILE);renderBizRow()}else{renderBizRow();try{sessionStorage.removeItem('bs_ob_later')}catch(_){}if(!obSkipped)openOb('first')}}
 try{lists();update()}catch(err){console.error(err)}try{document.fonts&&document.fonts.ready&&document.fonts.ready.then(fit)}catch(_){}initProfile();dirty=!!(S.client.name||S.pkg.name||S.pkg.base);try{dirUI();renderLib()}catch(err){console.error(err)}
+setTimeout(()=>{if(!isOnline())toast('You’re offline — using Computer storage. Changes sync when you reconnect.','#b45309');else if(gConnected()&&ls('bs_sync_dirty')==='1')toast('Offline changes waiting to sync with Google Drive','#0f172a',()=>gConnect(),'Sync now')},1900);
 </script><script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn'),l=document.getElementById('themeLbl');
 const meta=()=>{const d=r.getAttribute('data-theme')==='dark';l.textContent=d?'Light mode':'Dark mode';const tc=document.querySelector('meta[name=theme-color]');if(tc)tc.content=d?'#171a21':'#ffffff'};
@@ -2338,7 +2561,7 @@ ed.addEventListener('toggle',e=>{const d=e.target;if(!d||d.tagName!=='DETAILS'||
 <script>
 /* mobile: move secondary controls into the bottom dock / More menu */
 (function(){const $1=q=>document.querySelector(q),mq=matchMedia('(max-width:900px)');
- const map=[['#srcSeg','#mobSave'],['#dirBtn','#mobSave'],['#pvBtn','#dock'],['#sendBtn','#dock'],['#pdfBtn','#dock']];
+ const map=[['#cloudMenu','#mobSave'],['#pvBtn','#dock'], ['#sendBtn','#dock'],['#pdfBtn','#dock']];
  const marks=map.map(([q])=>{const n=$1(q),c=document.createComment('');n.parentNode.insertBefore(c,n);return c});
  const apply=()=>map.forEach(([q,to],i)=>{const n=$1(q);if(isMob())$1(to).appendChild(n);else marks[i].parentNode.insertBefore(n,marks[i].nextSibling)});
  apply();const onView=()=>{apply();document.body.classList.remove('pv','kb');const b=$1('#pvBtn');if(b)b.textContent='Preview';if(typeof fit==='function')setTimeout(fit,60)};(mq.addEventListener?mq.addEventListener.bind(mq,'change'):mq.addListener.bind(mq))(onView);addEventListener('viewchange',onView);
