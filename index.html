@@ -1220,7 +1220,7 @@ const defaults=()=>({type:'invoice',company:'',cur:DEFCUR,seq:'001',date:today()
  client:{name:'',phone:'',email:'',addr:''},svc:'Wedding Photography',svcCustom:'',venue:'',days:[],pkg:{name:'',inc:'',base:''},pm:'package',items:[],addons:[],discs:[],costs:[],taxLabel:'VAT / Tax',taxRate:'',adv:'',advDate:'',insts:[],paid:false,paidDate:today(),
  bank:{name:'',acc:'',holder:''},advPct:50,terms:'',notes:'',brand:'#7C3AED',font:'plus',head:'gradient',tpl:'standard',from:'',convertedTo:'',show:{bank:true,sig:true,sched:true,tax:false},logo:'',logoW:'',logoH:62,logoOpaque:false});
 let S=defaults();
-try{const j=JSON.parse(localStorage.getItem(KEY));if(j){S=Object.assign(defaults(),j,{ag:{...defaults().ag,...j.ag},show:{...defaults().show,...j.show}});if(!S.cur)S.cur=DEFCUR}}catch(_){}
+try{const j=JSON.parse(localStorage.getItem(KEY));if(j){const d=defaults();S=Object.assign(d,j,{ag:{...d.ag,...j.ag},client:{...d.client,...j.client},pkg:{...d.pkg,...j.pkg},bank:{...d.bank,...j.bank},show:{...d.show,...j.show}});['days','addons','discs','costs','items','insts'].forEach(k=>{if(!Array.isArray(S[k]))S[k]=[]});if(!S.cur)S.cur=DEFCUR}}catch(_){}
 const get=(o,p)=>p.split('.').reduce((a,k)=>a?.[k],o);
 const set=(o,p,v)=>{const k=p.split('.'),l=k.pop();k.reduce((a,x)=>a[x],o)[l]=v};
 /* colour */
@@ -1804,7 +1804,7 @@ const uid=()=>'c'+Date.now().toString(36)+Math.random().toString(36).slice(2,6);
 const bundle=()=>({v:2,active:ACT,list:COS});
 function persistCos(){try{localStorage.setItem(CO_KEY,JSON.stringify(bundle()));return true}catch(_){return false}}
 function loadCos(){let b=null;try{b=JSON.parse(ls(CO_KEY)||'null')}catch(_){}
- if(b&&Array.isArray(b.list)){COS=b.list.slice(0,MAXCO).map(c=>({...normP(c),id:c.id||uid()}));ACT=b.active}
+ if(b&&Array.isArray(b.list)){COS=b.list.slice(0,MAXCO).map(c=>({...normP(c),id:c.id||uid()})).filter(c=>String(c.name||'').trim());ACT=b.active}
  else{let o=null;try{o=JSON.parse(ls('bs_profile')||'null')}catch(_){}if(o&&String(o.name||'').trim()){COS=[{...normP(o),id:uid()}];ACT=COS[0].id;persistCos()}}
  if(!COS.some(c=>c.id===ACT))ACT=COS[0]?COS[0].id:'';PROFILE=COS.find(c=>c.id===ACT)||null}
 function syncActive(){const c=COS.find(x=>x.id===ACT);if(!c||!(S.ag.name||'').trim())return;
@@ -1906,8 +1906,9 @@ function openOb(mode,id){if(OB.m.classList.contains('show'))return;mode=mode||'f
   if(OB.store==='drive'&&!(obHttp()&&CID()))OB.store='browser';
   if(CID()&&obHttp())loadGIS().catch(()=>{});
   obFill();obRender();OB.m.classList.add('show');document.body.classList.add('obopen');if(!isMob())setTimeout(()=>ob('obN').focus(),150)}
+ let obSkipped=false;
  function closeOb(skipped){OB.m.classList.remove('show');document.body.classList.remove('obopen');
-  if(skipped&&OB.mode==='first'){try{sessionStorage.setItem('bs_ob_later','1')}catch(_){}toast('You can set up your business details anytime from Settings.')}}
+  if(skipped&&OB.mode==='first'){obSkipped=true;toast('You can set up your business details anytime from Settings.')}}
 async function obFinish(){if(OB.busy)return;if(!obValid1()){OB.step=1;obRender();return}
   const P=normP(OB.P);['name','tag','email','phone','addr'].forEach(k=>P[k]=String(P[k]||'').trim());['name','acc','holder'].forEach(k=>P.bank[k]=String(P.bank[k]||'').trim());
   const i=OB.mode==='edit'?COS.findIndex(c=>c.id===OB.editId):-1;
@@ -1958,7 +1959,7 @@ async function obFinish(){if(OB.busy)return;if(!obValid1()){OB.step=1;obRender()
  OB.m.addEventListener('keydown',ev=>{if(ev.key==='Enter'&&ev.target.tagName==='INPUT'&&ev.target.type!=='file'&&ev.target.type!=='radio'){ev.preventDefault();ob('obNext').click()}
   if(ev.key==='Escape')closeOb(true)});
 }
-$('#bizBtn').onclick=()=>openOb('edit');$('#bzEdit').onclick=()=>openOb('edit');
+$('#bizBtn').onclick=$('#bzEdit').onclick=()=>openOb(PROFILE?'edit':'first');
 $('#coAddMenu').onclick=()=>openOb('new');$('#coManage').onclick=openCoM;$('#bzSw').onclick=openCoM;$('#coAdd').onclick=()=>{closeCoM();openOb('new')};$('#coX').onclick=closeCoM;
 $('#moreBtn').addEventListener('click',renderCoUI);
 $('#coMdl').addEventListener('mousedown',ev=>{if(ev.target.id==='coMdl')closeCoM()});addEventListener('keydown',ev=>{if(ev.key==='Escape')closeCoM()});
@@ -2315,8 +2316,10 @@ addEventListener('keydown',ev=>{
  if((ev.metaKey||ev.ctrlKey)&&ev.key.toLowerCase()==='k'){ev.preventDefault();if(!document.body.classList.contains('lib'))openTplMdl(null)}
 });
 
-const afterSplash=fn=>{let n=0;const t=setInterval(()=>{if(!document.getElementById('splash')||++n>60){clearInterval(t);setTimeout(fn,250)}},150)};
-function initProfile(){renderCoUI();if(PROFILE){if(!(S.ag.name||'').trim())applyProfile(PROFILE);renderBizRow()}else{renderBizRow();let skip=false;try{skip=sessionStorage.getItem('bs_ob_later')==='1'}catch(_){}if(!skip)afterSplash(()=>openOb('first'))}}
+const afterSplash=fn=>{let done=false;const run=()=>{if(done)return;done=true;clearInterval(t);setTimeout(fn,120)};
+ const t=setInterval(()=>{const sp=document.getElementById('splash');if(!sp||sp.classList.contains('out'))run()},80);
+ setTimeout(run,2400)};
+function initProfile(){renderCoUI();if(PROFILE){if(!(S.ag.name||'').trim())applyProfile(PROFILE);renderBizRow()}else{renderBizRow();try{sessionStorage.removeItem('bs_ob_later')}catch(_){}if(!obSkipped)afterSplash(()=>openOb('first'))}}
 lists();update();document.fonts.ready.then(fit);initProfile();dirty=!!(S.client.name||S.pkg.name||S.pkg.base);dirUI();renderLib();
 </script><script>
 (function(){const r=document.documentElement,b=document.getElementById('themeBtn'),l=document.getElementById('themeLbl');
