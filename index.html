@@ -98,8 +98,8 @@ input:focus,select:focus,textarea:focus,button:focus-visible{outline:2px solid c
 .wheel{width:52px;height:52px;border-radius:50%;background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);position:relative;flex-shrink:0}
 .wheel::before{content:'';position:absolute;inset:5px;border-radius:50%;background:var(--m);border:3px solid #fff;box-shadow:0 1px 4px rgba(0,0,0,.25)}
 .wheel input{position:absolute;inset:0;opacity:0;width:100%;height:100%;padding:0;cursor:pointer}
-.sws{display:flex;gap:7px;flex-wrap:wrap}.sws i{width:24px;height:24px;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
-.sws i.on{outline:2px solid var(--ink);outline-offset:2px}
+.sws{display:flex;gap:9px;flex-wrap:wrap;padding:4px}.sws i{width:24px;height:24px;border-radius:50%;cursor:pointer;box-shadow:inset 0 0 0 1px rgba(0,0,0,.12)}
+.sws i.on{box-shadow:0 0 0 2px var(--panel),0 0 0 4px var(--ink)}
 .view{overflow:auto;padding:26px 20px 70px;position:relative}
 #sizer{margin:0 auto}#scaler{width:794px;transform-origin:top left}
 .zoom{position:fixed;bottom:18px;right:24px;background:#fff;border:1px solid var(--bd);border-radius:11px;display:flex;align-items:center;box-shadow:0 6px 20px rgba(0,0,0,.12)}
@@ -648,7 +648,7 @@ html.mframe body{max-width:440px;height:calc(100dvh - 32px);margin:16px auto;bor
 .obsteps li b{width:22px;height:22px;border-radius:50%;display:grid;place-items:center;background:var(--bd);font-size:11px;transition:.2s}
 .obsteps li.on{color:var(--ink);border-color:var(--m)}.obsteps li.on b{background:var(--m);color:#fff;box-shadow:0 0 0 4px var(--ring)}
 .obsteps li.done{border-color:color-mix(in srgb,var(--m) 45%,var(--bd))}.obsteps li.done b{background:color-mix(in srgb,var(--m) 20%,var(--panel));color:var(--m)}
-#obForm{flex:1;min-height:0;overflow:auto;padding:2px 6px 16px 2px;margin-right:-6px}
+#obForm{flex:1;min-height:0;overflow:auto;padding:4px 8px 16px 6px;margin-right:-6px}
 .obp{animation:obStep .32s var(--ease) both}@keyframes obStep{from{opacity:0;transform:translateX(14px)}to{opacity:1;transform:none}}
 .obp h3{font:800 21px var(--fh);letter-spacing:-.015em}.obsub{color:var(--mut);margin:5px 0 18px;line-height:1.55;font-size:13px}
 .obp .g{gap:14px 12px}.obp .f{font-size:12px}.obp .f b{color:#dc2626;font-weight:700}
@@ -662,9 +662,9 @@ html.mframe body{max-width:440px;height:calc(100dvh - 32px);margin:16px auto;bor
 .obdz .btn{height:32px;padding:0 12px;font-size:12px;margin-top:8px}
 .obchips{display:flex;gap:6px;margin-top:10px}.obchips button{flex:1;height:32px;border:1px solid var(--bd);background:var(--panel);color:var(--ink);border-radius:9px;font:600 12px Inter}
 .obchips button.on{background:var(--m);border-color:var(--m);color:#fff}
-.obsw{display:flex;flex-wrap:wrap;gap:9px;align-items:center}
+.obsw{display:flex;flex-wrap:wrap;gap:12px;align-items:center;padding:5px}
 .obsw button{width:30px;height:30px;border-radius:50%;border:0;box-shadow:inset 0 0 0 1px rgba(0,0,0,.14);transition:transform .15s var(--spring)}.obsw button:hover{transform:scale(1.12)}
-.obsw button.on{outline:2.5px solid var(--ink);outline-offset:2px}
+.obsw button.on{outline:none;box-shadow:0 0 0 2.5px var(--panel),0 0 0 5px var(--ink)}
 .obcw{width:30px;height:30px;border-radius:50%;position:relative;background:conic-gradient(#f00,#ff0,#0f0,#0ff,#00f,#f0f,#f00);cursor:pointer;overflow:hidden}.obcw input{position:absolute;inset:-6px;width:44px;height:44px;opacity:0;cursor:pointer;padding:0}
 .obopts{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .obopt{position:relative;display:flex;flex-direction:column;gap:4px;border:1.5px solid var(--bd);border-radius:14px;padding:14px 14px 13px 44px;cursor:pointer;transition:.18s;background:var(--panel)}
@@ -1145,8 +1145,8 @@ html{touch-action:pan-y}
     </div>
     <button type="button" class="lnk" id="obRestore" hidden>Already saved your details? Restore them from Google Drive</button></div>
    <div class="obp" data-s="2" hidden><h3>Your brand</h3><p class="obsub">A logo and colour make your documents look like yours.</p>
-    <label class="obdz" id="obDz"><span class="ph" id="obPh"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></span>
-     <div><b id="obLogoT">Upload your logo</b><small id="obLogoS">PNG with a transparent background works best. Empty space around it is trimmed automatically. Drag a file here or click.</small><button class="btn" type="button" id="obLogoRm" hidden>Remove logo</button></div><input type="file" id="obLogoIn" accept="image/*" hidden></label>
+    <div class="obdz" id="obDz" role="button" tabindex="0" aria-label="Upload your logo"><span class="ph" id="obPh"><svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="3"/><circle cx="9" cy="9" r="1.6"/><path d="m21 15-5-5L5 21"/></svg></span>
+     <div><b id="obLogoT">Upload your logo</b><small id="obLogoS">PNG with a transparent background works best. Empty space around it is trimmed automatically. Drag a file here or click.</small><button class="btn" type="button" id="obLogoRm" hidden>Remove logo</button></div></div><input type="file" id="obLogoIn" accept="image/*" hidden>
     <div id="obSize" hidden><span class="lbl">Logo size on documents</span><div class="obchips" id="obChips"><button type="button" data-h="40">Small</button><button type="button" data-h="62">Medium</button><button type="button" data-h="90">Large</button><button type="button" data-h="120">X-Large</button></div></div>
     <span class="lbl">Brand colour</span><div class="obsw" id="obSw"></div>
     <div class="g" style="margin-top:20px"><label class="f">Currency<select id="obCur"></select></label></div></div>
@@ -1953,6 +1953,8 @@ async function obFinish(){if(OB.busy)return;if(!obValid1()){OB.step=1;obRender()
  ob('obLogoRm').onclick=ev=>{ev.preventDefault();ev.stopPropagation();Object.assign(OB.P,{logo:'',logoW:'',logoOpaque:false});obLogoUI();obPreview()};
  const dz=ob('obDz');['dragenter','dragover'].forEach(n=>dz.addEventListener(n,ev=>{ev.preventDefault();dz.classList.add('drag')}));['dragleave','drop'].forEach(n=>dz.addEventListener(n,ev=>{ev.preventDefault();dz.classList.remove('drag')}));
  dz.addEventListener('drop',ev=>take(ev.dataTransfer.files[0]));
+ dz.addEventListener('click',ev=>{if(ev.target.closest('#obLogoRm'))return;ob('obLogoIn').click()});
+ dz.addEventListener('keydown',ev=>{if((ev.key==='Enter'||ev.key===' ')&&!ev.target.closest('#obLogoRm')){ev.preventDefault();ob('obLogoIn').click()}});
  ob('obNext').onclick=()=>OB.step<3?obGo(OB.step+1):obFinish();ob('obSave').onclick=obFinish;ob('obBack').onclick=()=>obGo(OB.step-1);
  ob('obSteps').addEventListener('click',ev=>{const li=ev.target.closest('li');if(li)obGo(+li.dataset.s)});
  ob('obRestore').onclick=obRestore;ob('obGSign').onclick=obGoogleSignIn;ob('obX').onclick=()=>closeOb(true);ob('obLater').onclick=()=>closeOb(true);
