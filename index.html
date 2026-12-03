@@ -40,7 +40,7 @@ html[data-theme=dark] #splash .sp-bg{background:radial-gradient(40% 40% at 25% 3
 @media (prefers-reduced-motion:reduce){#splash *{animation-duration:.01ms!important;animation-iteration-count:1!important}}
 </style>
 <script>(function(){var t=null;try{t=localStorage.getItem('rad_theme')}catch(_){}if(t!=='light'&&t!=='dark'){t=window.matchMedia&&matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}document.documentElement.setAttribute('data-theme',t)})()</script>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700;800&family=Playfair+Display:wght@600;700;800&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/xlsx@0.18.5/dist/xlsx.full.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
@@ -145,7 +145,7 @@ body.lib #libv{display:block}
 @media(max-width:1420px){.saved{display:none}}
 @media(max-width:900px){#libv{padding:14px}.stats{grid-template-columns:1fr 1fr}.flt{grid-template-columns:1fr 1fr}.flt .qw{grid-column:span 2}.lr.hd{display:none}.lr{grid-template-columns:1fr 1fr}.lr .act{justify-content:flex-start}}
 /* ===== DOCUMENT ===== */
-#doc{width:794px;min-height:1123px;background:#fff;color:#1a1a1a;position:relative;box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 40px -18px rgba(0,0,0,.3);font-family:Inter,sans-serif;font-variant-numeric:tabular-nums;display:flex;flex-direction:column}
+#doc{width:794px;min-height:1123px;background:#fff;color:#1a1a1a;position:relative;box-shadow:0 2px 4px rgba(0,0,0,.06),0 18px 40px -18px rgba(0,0,0,.3);font-family:Inter,sans-serif;display:flex;flex-direction:column}
 #doc .hf{font-family:var(--hf,'Plus Jakarta Sans'),sans-serif}
 .dh{padding:30px 40px;display:flex;justify-content:space-between;align-items:center;gap:20px;position:relative}
 .dh.gradient{background:linear-gradient(135deg,var(--dm),var(--dd));color:#fff}
@@ -180,7 +180,7 @@ td.dc,td.dc:last-child{color:#d97706}
 .sub{display:flex;justify-content:flex-end;gap:32px;padding:9px 12px 0;font-size:11px;color:#888}.sub b{color:#1a1a1a}
 .tot{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-bottom:22px}
 .tb{border-radius:12px;padding:17px 21px}
-.tb .l{font:700 8.5px Inter;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}.tb .v{font:800 23px var(--hf,'Plus Jakarta Sans');letter-spacing:-.01em}
+.tb .l{font:700 8.5px Inter;letter-spacing:.14em;text-transform:uppercase;margin-bottom:5px}.tb .v{font:800 23px var(--hf,'Plus Jakarta Sans');letter-spacing:0}
 .tb.a{background:var(--dt);border:1px solid var(--dl);color:var(--dk)}
 .tb.b{background:linear-gradient(135deg,var(--bm),var(--bd2));color:#fff}.tb.b .l{opacity:.72}
 .qt{border-radius:12px;padding:20px 25px;margin-bottom:22px;display:flex;justify-content:space-between;align-items:center;background:linear-gradient(135deg,var(--dm),var(--dd));color:#fff}
@@ -766,6 +766,12 @@ html{touch-action:pan-y}
  .eb-pill.ok{background:rgba(16,185,129,.14);color:#059669}
  .eb-pill.warn{background:rgba(245,158,11,.15);color:#d97706}
  .eb-btn{height:32px;padding:0 11px;font-size:12px;border-radius:9px}
+ html[data-theme] .ed-bar select.eb-cur{height:32px;min-height:32px;width:auto!important;min-width:72px;max-width:96px;padding:6px 8px!important;font:700 12px/18px Inter;border-radius:9px!important;background:var(--panel);color:var(--ink);cursor:pointer}
+ html[data-theme] .ed-bar select.eb-cur:hover{border-color:color-mix(in srgb,var(--m) 45%,var(--bd))}
+ @media screen and (max-width:900px){
+  .ed-bar{flex-wrap:wrap;gap:8px}.ed-bar .eb-r{flex-wrap:wrap}
+  html[data-theme] .ed-bar select.eb-cur{height:42px;min-height:42px;padding:9px 10px!important;line-height:22px;max-width:110px}
+ }
  /* sequence +1 & field inline actions */
  .seqw{display:flex;gap:6px;align-items:center}.seqw input{flex:1}
  .ibtn{height:36px;min-width:36px;padding:0 10px;border:1px solid var(--bd);background:var(--panel2);color:var(--ink);border-radius:10px;font:700 12px Inter;display:inline-flex;align-items:center;justify-content:center;gap:5px;transition:all .16s var(--ease);flex-shrink:0}
@@ -1016,11 +1022,11 @@ html{touch-action:pan-y}
 .t-editorial .ed-hd::before{content:'';position:absolute;top:0;left:0;right:0;height:6px;background:linear-gradient(90deg,var(--dm),var(--dd))}
 .t-editorial .ed-brand img{max-height:60px;max-width:190px;object-fit:contain;display:block;margin-bottom:10px}
 .t-editorial .ed-brand .ini{color:var(--dk);border-color:var(--dm);margin-bottom:10px}
-.t-editorial .ed-brand h1{font:800 22px 'Playfair Display',Georgia,serif;color:var(--dd);letter-spacing:-.01em;margin:0}
+.t-editorial .ed-brand h1{font:800 22px 'Playfair Display',Georgia,serif;color:var(--dd);letter-spacing:0;margin:0}
 .t-editorial .ed-brand p{font-size:11px;color:#6b7280;margin-top:3px}
 .t-editorial .ed-title{text-align:right}
 .t-editorial .ed-title span{display:block;font:700 9px Inter;letter-spacing:.22em;text-transform:uppercase;color:var(--dk);margin-bottom:6px}
-.t-editorial .ed-title b{font:800 24px 'Playfair Display',Georgia,serif;color:#111827;letter-spacing:-.02em;display:block}
+.t-editorial .ed-title b{font:800 24px 'Playfair Display',Georgia,serif;color:#111827;letter-spacing:0;display:block}
 .t-editorial .ed-title small{display:block;font-size:11px;color:#6b7280;margin-top:4px;line-height:1.6}
 .t-editorial .ed-meta{display:grid;grid-template-columns:1.2fr 1fr 1fr;gap:20px;padding:20px 44px;background:var(--dt);border-bottom:1px solid var(--dl)}
 .t-editorial .ed-meta small{display:block;font:700 8.5px Inter;letter-spacing:.14em;text-transform:uppercase;color:var(--dk);margin-bottom:5px}
@@ -1101,14 +1107,14 @@ html{touch-action:pan-y}
 <aside class="edit" id="edit">
 <div class="ed-bar" id="edBar">
  <div class="eb-l"><small><span id="ebDoc">INV-001</span><span class="eb-pill" id="ebStat">Unpaid</span></small><b id="edTot">0/=</b></div>
- <div class="eb-r"><button class="btn eb-btn" id="edCliBtn" type="button" title="Saved clients">Clients</button><button class="btn pri eb-btn" id="edTplBtn" type="button" title="Wedding &amp; event package presets">Presets</button></div>
+ <div class="eb-r"><select class="eb-cur" id="edCur" data-p="cur" aria-label="Currency" title="Change currency"></select><button class="btn eb-btn" id="edCliBtn" type="button" title="Saved clients">Clients</button><button class="btn pri eb-btn" id="edTplBtn" type="button" title="Wedding &amp; event package presets">Presets</button></div>
 </div>
 <details open><summary>Document</summary><div class="sec">
  <div class="cvbox q"><span id="cvTxt"></span><button class="btn pri" id="cvBtn">Convert to invoice</button></div>
  <div class="cvbox i" id="cvFrom" hidden></div>
  <div class="g">
   <div class="f s2"><span>Business</span><div class="bizrow"><span class="bz-av" id="bzAv"></span><div><b id="bzName">—</b><small id="bzSub"></small></div><button class="btn" id="bzSw" type="button" title="Switch or add a company">Switch</button><button class="btn" id="bzEdit" type="button">Edit</button></div></div>
-  <label class="f">Currency<select data-p="cur"><option value="LKR">LKR · Sri Lankan Rupee</option><option value="USD">USD · US Dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option><option value="INR">INR · Indian Rupee</option><option value="AUD">AUD · Australian Dollar</option><option value="CAD">CAD · Canadian Dollar</option><option value="SGD">SGD · Singapore Dollar</option><option value="AED">AED · UAE Dirham</option><option value="SAR">SAR · Saudi Riyal</option><option value="QAR">QAR · Qatari Riyal</option><option value="KWD">KWD · Kuwaiti Dinar</option><option value="MYR">MYR · Malaysian Ringgit</option><option value="THB">THB · Thai Baht</option><option value="JPY">JPY · Japanese Yen</option><option value="CNY">CNY · Chinese Yuan</option><option value="HKD">HKD · Hong Kong Dollar</option><option value="CHF">CHF · Swiss Franc</option><option value="NZD">NZD · New Zealand Dollar</option><option value="ZAR">ZAR · South African Rand</option><option value="PKR">PKR · Pakistani Rupee</option><option value="BDT">BDT · Bangladeshi Taka</option><option value="NPR">NPR · Nepalese Rupee</option><option value="MVR">MVR · Maldivian Rufiyaa</option></select></label>
+  <label class="f">Currency<select data-p="cur"><option value="LKR">LKR · Sri Lankan Rupee</option><option value="USD">USD · US Dollar</option><option value="EUR">EUR · Euro</option><option value="GBP">GBP · British Pound</option><option value="INR">INR · Indian Rupee</option><option value="AUD">AUD · Australian Dollar</option><option value="CAD">CAD · Canadian Dollar</option><option value="SGD">SGD · Singapore Dollar</option><option value="AED">AED · UAE Dirham</option><option value="SAR">SAR · Saudi Riyal</option><option value="QAR">QAR · Qatari Riyal</option><option value="KWD">KWD · Kuwaiti Dinar</option><option value="MYR">MYR · Malaysian Ringgit</option><option value="THB">THB · Thai Baht</option><option value="JPY">JPY · Japanese Yen</option><option value="CNY">CNY · Chinese Yuan</option><option value="HKD">HKD · Hong Kong Dollar</option><option value="CHF">CHF · Swiss Franc</option><option value="NZD">NZD · New Zealand Dollar</option><option value="ZAR">ZAR · South African Rand</option><option value="PKR">PKR · Pakistani Rupee</option><option value="BDT">BDT · Bangladeshi Taka</option><option value="NPR">NPR · Nepalese Rupee</option><option value="MVR">MVR · Maldivian Rufiyaa</option><option value="__custom__">Custom…</option></select></label>
   <label class="f">Sequence no.<div class="seqw"><input data-p="seq" placeholder="001"><button type="button" class="ibtn" id="seqInc" title="Next sequence number">+1</button></div></label>
   <label class="f"><span id="dateLbl">Invoice date</span><input type="date" data-p="date"></label>
   <label class="f i">Due date<input type="date" data-p="dueDate"></label>
@@ -1407,7 +1413,11 @@ function calc(){const sum=a=>(a||[]).reduce((t,x)=>t+(+x.a||0),0),dis=sum(S.disc
 const LISTS={days:{c:'1.5fr 1fr',f:[['n','Ceremony / day','text'],['d','','date']]},addons:{c:'1.5fr 1fr',f:[['d','Item','text'],['a','Amount','number']]},discs:{c:'1.5fr 1fr',f:[['d','Discount','text'],['a','Amount','number']]},costs:{c:'1.5fr 1fr',f:[['d','Expense (e.g. 2nd shooter, album)','text'],['a','Amount','number']]},items:{c:'1.6fr .55fr .9fr',f:[['d','Description','text'],['q','Qty','number'],['p','Unit price','number']]},insts:{c:'1.2fr .9fr 1fr',f:[['l','Label','text'],['a','Amount','number'],['d','','date']]}};
 function lists(){for(const k in LISTS){const L=LISTS[k];$('#l-'+k).innerHTML=S[k].map((r,i)=>`<div class="row" style="grid-template-columns:${L.c} 30px">${L.f.map(([f,ph,t])=>`<input type="${t}" data-l="${k}" data-i="${i}" data-f="${f}" placeholder="${ph}" value="${e(r[f])}">`).join('')}<button class="rm" data-rm="${k}" data-i="${i}" aria-label="Remove">×</button></div>`).join('')}}
 /* form sync */
-function sync(){$$('[data-p]').forEach(el=>{const v=get(S,el.dataset.p);if(el===document.activeElement)return;if(el.type==='checkbox')el.checked=!!v;else{if(el.tagName==='SELECT'&&v&&![...el.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=o.textContent=v;el.appendChild(o)}el.value=v??''}});
+function syncCurOpts(){const ed=$('#edCur'),full=$$('select[data-p="cur"]').find(s=>s!==ed);if(!ed||!full)return;
+ if(!ed.options.length){ed.innerHTML=[...full.options].map(o=>`<option value="${e(o.value)}">${o.value==='__custom__'?'Custom…':e(o.value)}</option>`).join('')}}
+function ensureCur(code){const c=String(code||'').trim().toUpperCase().slice(0,8);if(!c)return;syncCurOpts();
+ $$('select[data-p="cur"]').forEach(sel=>{if(![...sel.options].some(o=>o.value===c)){const o=document.createElement('option');o.value=o.textContent=c;const cu=[...sel.options].find(x=>x.value==='__custom__');cu?sel.insertBefore(o,cu):sel.appendChild(o)}})}
+function sync(){syncCurOpts();$$('[data-p]').forEach(el=>{const v=get(S,el.dataset.p);if(el===document.activeElement)return;if(el.type==='checkbox')el.checked=!!v;else{if(el.tagName==='SELECT'&&v&&![...el.options].some(o=>o.value===v)){const o=document.createElement('option');o.value=o.textContent=v;const cu=[...el.options].find(x=>x.value==='__custom__');cu?el.insertBefore(o,cu):el.appendChild(o)}el.value=v??''}});
  const hx=$('#hex');if(document.activeElement!==hx)hx.value=S.brand.toUpperCase();
  $$('#pmSeg button').forEach(b=>b.classList.toggle('on',b.dataset.pm===S.pm));$('#pkgBox').hidden=S.pm==='items';$('#itemsBox').hidden=S.pm!=='items';
  $('#taxFields').hidden=!(S.show&&S.show.tax);
@@ -1551,12 +1561,19 @@ function toast(m,c,undo,lbl){const t=$('#toast');t.innerHTML='';t.appendChild(do
  if(typeof undo==='function'){const b=document.createElement('button');b.className='tundo';b.textContent=lbl||'Undo';b.onclick=()=>{t.classList.remove('show');undo()};t.appendChild(b)}
  t.style.background=c||'#14161c';t.classList.add('show');clearTimeout(toastTm);toastTm=setTimeout(()=>t.classList.remove('show'),undo?5600:3200)}
 /* events */
+function pickCustomCur(el){const prev=S.cur||DEFCUR,c=prompt('Enter 3-letter currency code (e.g. USD, EUR, LKR, AUD):',prev);
+ if(c&&c.trim()){S.cur=c.trim().toUpperCase().slice(0,8);ensureCur(S.cur);dirty=true}
+ el.value=S.cur;update()}
 document.addEventListener('input',ev=>{const t=ev.target;
+ if(t.dataset.p==='cur'&&t.value==='__custom__'){pickCustomCur(t);return}
  if(t.dataset.p){set(S,t.dataset.p,t.type==='checkbox'?t.checked:t.value);dirty=true}
  else if(t.dataset.l){S[t.dataset.l][+t.dataset.i][t.dataset.f]=t.value;dirty=true}
  else if(t.id==='hex'){let v=t.value.trim();if(v[0]!=='#')v='#'+v;if(/^#[0-9a-f]{6}$/i.test(v)){S.brand=v;dirty=true}else return}
  else return;
  update()});
+document.addEventListener('change',ev=>{const t=ev.target;if(t.dataset.p!=='cur')return;
+ if(t.value==='__custom__'){pickCustomCur(t);return}
+ if(S.cur!==t.value){S.cur=t.value;dirty=true;update()}});
 document.addEventListener('click',ev=>{const t=ev.target.closest('button,i,em');if(!t)return;
  if(t.dataset.add){S[t.dataset.add].push(t.dataset.add==='items'?{q:'1'}:{});dirty=true;lists();update();const r=$$('#l-'+t.dataset.add+' input');r[r.length-(LISTS[t.dataset.add].f.length)]?.focus()}
  else if(t.dataset.rm){S[t.dataset.rm].splice(+t.dataset.i,1);dirty=true;lists();update()}
@@ -1632,8 +1649,34 @@ const enc=o=>btoa(unescape(encodeURIComponent(JSON.stringify(o)))),dec=b=>JSON.p
 function payload(){const C=calc(),inv=S.type==='invoice',stt=!inv?(S.convertedTo?'Converted':'Quotation'):(S.paid||(C.total>0&&C.bal<=0))?'Paid':C.paid>0?'Partial':'Unpaid',{logo,logoW,...state}=S;
  const days=S.days.filter(d=>d.n||d.d).map(d=>({n:d.n||'',d:d.d||''}));
  return{v:1,sum:{doc:docNum(),type:S.type,date:S.date,due:inv?(S.dueDate||''):'',valid:S.valid,client:S.client.name||'',phone:S.client.phone||'',email:S.client.email||'',event:svcName(),venue:S.venue||'',pkg:S.pkg.name||'',company:S.ag.name||'',cur:(S.cur||'LKR').trim()||'LKR',total:C.total,paid:inv?C.paid:0,bal:inv?C.bal:C.total,status:stt,from:S.from||'',conv:S.convertedTo||'',days:days.map(x=>(x.d||'')+'~'+(x.n||'')).join(';')},state}}
-async function buildPDF(){const dw=DW(),w=document.createElement('div');w.style.cssText='position:fixed;left:-9999px;top:0;width:'+dw+'px';const c=$('#doc').cloneNode(true);c.style.boxShadow='none';w.appendChild(c);document.body.appendChild(w);
- let cv;try{await document.fonts.ready;const hp=Math.max(1,c.offsetHeight),sc=Math.max(1,Math.min(2,Math.sqrt(16e6/(dw*hp))));cv=await html2canvas(c,{scale:sc,useCORS:true,backgroundColor:'#fff',width:dw,windowWidth:dw})}finally{w.remove()}
+/* PDF text: html2canvas paints boxes and images only. Text is painted here, each word fitted to the exact box the browser
+   laid it out in, so words and figures can never run into each other, whatever the device or font. */
+function grabText(root){const R=root.getBoundingClientRect(),out=[],nodes=[],tw=document.createTreeWalker(root,NodeFilter.SHOW_TEXT),rg=document.createRange();
+ for(let n;(n=tw.nextNode());)if(n.nodeValue.trim()&&!n.parentElement.closest('svg,style,script'))nodes.push(n);
+ const seg=typeof Intl!=='undefined'&&Intl.Segmenter?new Intl.Segmenter():null;
+ const chars=t=>seg?[...seg.segment(t)].map(x=>x.segment):Array.from(t);
+ const rects=(n,i,len)=>{rg.setStart(n,i);rg.setEnd(n,i+len);return[...rg.getClientRects()].filter(r=>r.width>.1&&r.height>0)};
+ for(const n of nodes){const el=n.parentElement,cs=getComputedStyle(el);if(cs.visibility==='hidden')continue;
+  let op=1;for(let p=el;p&&p!==root;p=p.parentElement)op*=+getComputedStyle(p).opacity;
+  const st={font:`${cs.fontStyle} ${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`,color:cs.color,op},tt=cs.textTransform,spaced=parseFloat(cs.letterSpacing)||0;
+  const add=(raw,r,first)=>{const t=tt==='uppercase'?raw.toUpperCase():tt==='lowercase'?raw.toLowerCase():tt==='capitalize'&&first?raw.charAt(0).toUpperCase()+raw.slice(1):raw;
+   out.push({...st,t,x:r.left-R.left,y:r.top-R.top,w:r.width,h:r.height})};
+  for(const m of n.nodeValue.matchAll(/[^ \t\r\n]+/g)){const word=m[0],rs=rects(n,m.index,word.length);if(!rs.length)continue;
+   /* letter by letter only for spaced-out headings and wrapped words; joined scripts (Tamil, Sinhala, Arabic) stay whole */
+   const split=(spaced||rs.length>1)&&/^[\u0000-ɏ -⃏]+$/.test(word);
+   if(!split){add(word,rs[0],true);continue}
+   let i=m.index;chars(word).forEach((ch,k)=>{const r=rects(n,i,ch.length)[0];i+=ch.length;if(r)add(ch,{left:r.left,top:r.top,width:r.width-spaced,height:r.height},k===0)})}}
+ return{nodes,out}}
+function paintText(cv,items,sc){const x=cv.getContext('2d');x.save();x.setTransform(sc,0,0,sc,0,0);x.textBaseline='alphabetic';x.textAlign='left';
+ for(const i of items){x.font=i.font;x.fillStyle=i.color;x.globalAlpha=i.op;const m=x.measureText(i.t);if(!m.width||i.w<=0)continue;
+  const asc=m.fontBoundingBoxAscent||parseFloat(i.font.match(/([\d.]+)px/)[1])*.95,des=m.fontBoundingBoxDescent||asc*.25;
+  x.save();x.translate(i.x,i.y+(i.h-asc-des)/2+asc);x.scale(i.w/m.width,1);x.fillText(i.t,0,0);x.restore()}
+ x.restore()}
+async function buildPDF(){const dw=DW(),w=document.createElement('div');w.style.cssText='position:fixed;left:-9999px;top:0;width:'+dw+'px';
+ const capCSS=document.createElement('style');capCSS.textContent=`#doc.pdf-cap,#doc.pdf-cap *{font-variant-numeric:normal!important;font-variant-ligatures:none!important}`;
+ w.appendChild(capCSS);
+ const c=$('#doc').cloneNode(true);c.classList.add('pdf-cap');c.style.boxShadow='none';w.appendChild(c);document.body.appendChild(w);
+ let cv;try{await document.fonts.ready;await new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r)));const hp=Math.max(1,c.offsetHeight),sc=Math.max(1,Math.min(2,Math.sqrt(16e6/(dw*hp))));const tx=grabText(c);tx.nodes.forEach(n=>{const h=document.createElement('bs-t');h.style.visibility='hidden';n.replaceWith(h);h.appendChild(n)});cv=await html2canvas(c,{scale:sc,useCORS:true,backgroundColor:'#fff',width:dw,windowWidth:dw,scrollX:0,scrollY:0});paintText(cv,tx.out,cv.width/dw)}finally{w.remove()}
  /* one continuous page: width follows the layout, height follows the content (standard, detailed and editorial are at least A4 tall) */
  const wmm=Math.round(dw/794*210*100)/100,ah=Math.round(cv.height/cv.width*wmm*100)/100,hmm=Math.max(S.tpl==='standard'||S.tpl==='detailed'||S.tpl==='editorial'||!S.tpl?297:50,ah),pdf=new jspdf.jsPDF({unit:'mm',format:[wmm,hmm],orientation:'portrait'});
  pdf.addImage(cv.toDataURL('image/jpeg',.95),'JPEG',0,0,wmm,ah);
